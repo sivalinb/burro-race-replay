@@ -1,6 +1,7 @@
 {
-  "Public repository": "https://github.com/sivalinb/burro-race-replay/tree/main/community-rehearsal",
+  "Public repository": "https://github.com/sivalinb/burro-race-replay",
   "Five-minute video": "https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view",
   "Google Doc": "https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit",
-  "Passing CI": "https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695"
+  "Project introduction": "https://github.com/sivalinb/burro-race-replay/blob/main/community-rehearsal/docs/PROJECT_OVERVIEW.md",
+  "Verified CI run": "https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529"
 }

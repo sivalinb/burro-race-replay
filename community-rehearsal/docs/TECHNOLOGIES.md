@@ -7,14 +7,14 @@
 | OpenAI Responses API | Optional structured exploration adapter, `store=False` | Implemented; live attempt HTTP 429, no successful API generation claimed |
 | Mistral chat API | Optional alternate exploration adapter | Implemented; live attempt HTTP 429 |
 | ImageGen | Illustrated Siva/Miles marker and three community scenes | Used; generated assets and saved prompts |
-| Deepgram Aura 2 | Synthetic third-person narration for the five-minute submission video | Used for production; no voice cloning, no race radio or health data supplied |
+| Deepgram Aura 2 Orpheus | Disclosed male synthetic narration for the current five-minute film | Used live; the owner explicitly authorized the script, including distance/duration totals, to be sent. No raw GPS or HR samples, radio audio or voice cloning |
 | Pydantic | Strict events, scenario inputs, model output and extra-field rejection | Running; `burro/models.py` and adversarial checks |
 | Python / SQLite | Selected workout import; deterministic event reconciliation; read-only watch analysis; local observability storage | Running; ten exported metric types plus GPS/HR/splits |
 | Streamlit / Plotly / canvas | Eight-page demo, interactive chart and timestamp animation | Running; public UI screenshots and smoke evidence |
 | OpenTelemetry SDK | AI/evaluation spans → custom SQLite exporter | Running; trace attribute allowlist excludes prompts and biometrics |
 | Prometheus client / FastAPI | Read-only loopback `/metrics`, `/evals`, `/traces`, `/health` | Running; Grafana uses SQLite operational storage, not a Prometheus server |
 | Grafana / SQLite datasource / HTML Graphics / Geomap | Complete watch dashboards, map, moving illustration and operational outcomes | Running locally; query verification evidence |
-| GitHub Actions | Tests, deterministic protocol evals and public artifact scan | Workflow supplied; use the linked Actions page for actual run status |
+| GitHub Actions | Tests, deterministic protocol evals and public artifact scan | [Published checks passed](https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529); code validation and current documentation changes have distinct commit histories |
 | Pinecone / Neo4j | Possible future versioned public-rule retrieval and larger relationship graphs | Not invoked; unnecessary for this small prototype |
 | Deepgram radio transcription / LangSmith | Possible opt-in volunteer radio transcription; hosted sanitized evaluation traces | Not invoked; distinct from the TTS actually used |
 | Gemini / Nebius / You.com / Cloudflare | Possible alternative models, critique, discovery or hosting after validation | Not invoked; having credentials does not establish use |

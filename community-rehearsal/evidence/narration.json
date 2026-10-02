@@ -1,79 +1,92 @@
 {
   "provider": "Deepgram",
-  "purpose": "Disclosed synthetic video narration",
-  "health_data_sent": false,
+  "model": "aura-2-orpheus-en",
+  "expressed_gender": "masculine",
+  "script_unchanged": true,
+  "raw_watch_samples_sent": false,
+  "narrated_user_approved_workout_aggregates": true,
+  "voice_cloned": false,
   "scenes": [
     {
       "scene": 1,
-      "model": "aura-2-thalia-en",
-      "bytes": 206208,
-      "duration_ms": 16365.06,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "ead58ca15843aaf5c334a8bcc72f138ab7d2e06d481231b72f8f1fc5b081d7ff",
+      "bytes": 97344,
+      "request_duration_ms": 7742.88,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 2,
-      "model": "aura-2-thalia-en",
-      "bytes": 177984,
-      "duration_ms": 8565.57,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "a1c633a8bf5405272e11cad27b23187200caf36c17a73804312f4c63e4cffd85",
+      "bytes": 176688,
+      "request_duration_ms": 13621.23,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 3,
-      "model": "aura-2-thalia-en",
-      "bytes": 276624,
-      "duration_ms": 20607.3,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "02b0f53c524bf7ce1593c72fb969958c7f52b202a3ab7585c09e943efd035518",
+      "bytes": 141408,
+      "request_duration_ms": 10880.11,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 4,
-      "model": "aura-2-thalia-en",
-      "bytes": 302544,
-      "duration_ms": 23102.3,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "7cc06c961421f37018eba6ec12d7f698921f9cca5cb3c3bd6867bafad05db563",
+      "bytes": 167184,
+      "request_duration_ms": 12864.12,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 5,
-      "model": "aura-2-thalia-en",
-      "bytes": 207504,
-      "duration_ms": 15973.5,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "ff7b95a9f5868832d6e77db85466966e9f7a104d296752d73cd800c87ad67831",
+      "bytes": 188496,
+      "request_duration_ms": 8935.5,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 6,
-      "model": "aura-2-thalia-en",
-      "bytes": 235584,
-      "duration_ms": 17865.17,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "69cb3f80978323936e94a63c5b3d58977513705f32297487b699d1408f139bd3",
+      "bytes": 229248,
+      "request_duration_ms": 17512.75,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 7,
-      "model": "aura-2-thalia-en",
-      "bytes": 169056,
-      "duration_ms": 13267.33,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "d4a62e12f581207661e7569cef28736dc484dc9974b5ae4517ea9b8c789270de",
+      "bytes": 187056,
+      "request_duration_ms": 9138.61,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 8,
-      "model": "aura-2-thalia-en",
-      "bytes": 188784,
-      "duration_ms": 14635.79,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "3ea35b5edcb32829a4fab199a306aad289e9cb73ef3108f166120a812ec645a0",
+      "bytes": 207936,
+      "request_duration_ms": 15817.11,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     },
     {
       "scene": 9,
-      "model": "aura-2-thalia-en",
-      "bytes": 168048,
-      "duration_ms": 12861.19,
-      "text_source": "docs/VIDEO_SCRIPT.md",
-      "voice_cloned": false
+      "model": "aura-2-orpheus-en",
+      "text_sha256": "bdd5192d0815e68ba3f5c93b920c2c296cf2c58a5755ffd57e59518e5900621e",
+      "bytes": 229248,
+      "request_duration_ms": 17425.49,
+      "voice_cloned": false,
+      "script_source": "Approved male-narration script, 2026-10-02"
     }
   ]
 }

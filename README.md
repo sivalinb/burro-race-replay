@@ -1,12 +1,16 @@
-# New: Siva & Miles — Burro Race Rehearsal
+# Siva & Miles — Keeping a Living Tradition Alive
 
-**When the runner returns, is the whole team accounted for?**
+**Siva is the runner. Miles is the burro. Together, they are a team.**
 
-The [community rehearsal demo](community-rehearsal/README.md) extends this personal Apple Watch replay with a typed support simulator, measured before/after evals, AI scenario exploration, ethical care boundaries and complete local Grafana observability.
+[Burro Race Rehearsal](community-rehearsal/README.md) extends my real Apple Watch replay into a Codex project for a small sporting community: understanding mining-town heritage, rehearsing support for both teammates, and making software behavior inspectable.
 
 ![Illustrated Siva and Miles](community-rehearsal/assets/siva-and-miles.png)
 
-Try the eight-page Streamlit story, inspect the [technology map](community-rehearsal/docs/TECHNOLOGIES.md), and reproduce **87 → 0 false closures across the same 100 synthetic protocol cases**. Real watch evidence stays local; public course readings and all support incidents are fictional. [Submission links](community-rehearsal/data/submission-links.json) connect the completed five-minute demo and illustrated Google Doc. Drive files remain private pending the owner’s approval for viewer link sharing.
+Read the [project introduction](community-rehearsal/docs/PROJECT_OVERVIEW.md), [technology map](community-rehearsal/docs/TECHNOLOGIES.md) and [evaluation evidence](community-rehearsal/evidence/evaluation.json). The current [five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) and [illustrated Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) show the real Frederick, Colorado course and actual metric captures, with Miles clearly identified and disclosed male synthetic narration. Raw Watch files stay local; public setup fixtures and all support incidents are fictional.
+
+The seeded software comparison is reproducible: **87 → 0 false closures across the same 100 synthetic protocol cases**, with another 150 seeds passing. These are software results, not measured welfare benefits. The long-term vision is community-led preparation, respectful newcomer education and permission-based local history, with care decisions kept with people.
+
+This repository is public. The Google Doc and video currently require owner-granted Drive access. [Submission resources](community-rehearsal/docs/SUBMISSION.md) link the full package.
 
 # Burro Race Replay · Siva & Miles
 
@@ -178,3 +182,4 @@ The tests cover scoped Health/GPX parsing, units, timestamps, route safety, paus
 [Detailed schema and calculation rules](docs/data-contract.md) · [Validation record](docs/validation.md) · [Artwork provenance](assets/README.md)
 
 Source layout: `scripts/` contains ingestion, demo, build and installation; `panels/race/` contains editable dashboard/HTML/CSS/JS sources; `assets/` contains the revised illustration; `docs/` explains export, storage and deployment. The original reference photos and full Health archive are not included.
+

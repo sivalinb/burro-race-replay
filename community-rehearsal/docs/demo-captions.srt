@@ -1,333 +1,323 @@
 1
-00:00:00,250 --> 00:00:03,417
-Meet Siva and Miles. One is a runner. The
+00:00:00,200 --> 00:00:03,927
+Meet Siva, the runner, and Miles, his burro.
 
 2
-00:00:03,417 --> 00:00:06,583
-other is a burro. Together, they make a race
+00:00:03,927 --> 00:00:08,120
+Together, they represent a tradition built on endurance, history,
 
 3
-00:00:06,583 --> 00:00:09,750
-team. Siva started with a simple question: could an
+00:00:08,120 --> 00:00:12,312
+and partnership. Siva's project asks how Codex and AI
 
 4
-00:00:09,750 --> 00:00:12,917
-Apple Watch replay become something useful for this unusual
+00:00:12,312 --> 00:00:16,505
+can help more people understand that tradition, respect its
 
 5
-00:00:12,917 --> 00:00:16,083
-community? Codex helped uncover a software assumption worth
-testing.
+00:00:16,505 --> 00:00:19,300
+animals, and carry its values forward.
 
 6
-00:00:16,083 --> 00:00:19,250
-When the runner returns, is the entire team accounted
+00:00:20,200 --> 00:00:24,462
+In pack burro racing, a person runs on foot
 
 7
-00:00:19,250 --> 00:00:22,417
-for? This is Burro Race Rehearsal. The illustrations are
+00:00:24,462 --> 00:00:28,251
+alongside a donkey, connected by a lead rope.
 
 8
-00:00:22,417 --> 00:00:25,583
-generated, the narration is synthetic, and every care incident
+00:00:28,251 --> 00:00:32,514
+The team finishes together. Fairplay's race began in 1949,
 
 9
-00:00:25,583 --> 00:00:28,750
-you will see is fictional.
+00:00:32,514 --> 00:00:35,829
+with competitors traveling from Leadville to Fairplay.
 
 10
-00:00:30,250 --> 00:00:33,607
-Organized burro racing in Fairplay began in nineteen forty-nine.
+00:00:35,829 --> 00:00:40,092
+It celebrates burros' role in Colorado's mining history, remembered
 
 11
-00:00:33,607 --> 00:00:36,964
-Runners travel on foot beside their burros, recalling Colorado's
+00:00:40,092 --> 00:00:44,354
+through the pack saddle, pick, shovel, and gold pan.
 
 12
-00:00:36,964 --> 00:00:40,321
-mining heritage. The association's recommendations emphasize
-humane treatment and
+00:00:44,354 --> 00:00:48,617
+Recognized as Colorado's summer heritage sport in 2012, the
 
 13
-00:00:40,321 --> 00:00:43,679
-finishing as a team. Published race examples also reach
+00:00:48,617 --> 00:00:52,879
+tradition now reaches communities in Arizona, New Mexico, California,
 
 14
-00:00:43,679 --> 00:00:47,036
-Arizona, California, New Mexico and Tennessee. Each event has
+00:00:52,879 --> 00:00:54,300
+Tennessee, and Idaho.
 
 15
-00:00:47,036 --> 00:00:50,393
-its own procedures. This project respects that tradition while
+00:00:55,200 --> 00:00:58,698
+For athletes, the challenge includes endurance, patience, and communication.
 
 16
-00:00:50,393 --> 00:00:53,750
-asking how volunteers could practice support together.
+00:00:58,698 --> 00:01:02,197
+For the community, it carries local history and shared
 
 17
-00:00:55,250 --> 00:00:58,750
-Siva's selected workout contains nine point seven seven
-kilometers,
+00:01:02,197 --> 00:01:05,695
+celebration. For Miles and other burros, individual needs and
 
 18
-00:00:58,750 --> 00:01:02,250
-one hour forty minutes eighteen seconds, nearly six thousand
+00:01:05,695 --> 00:01:09,194
+humane treatment matter. Siva's vision of wellness makes room
 
 19
-00:01:02,250 --> 00:01:05,750
-GPS observations and twelve hundred heart-rate samples. Codex
-extended
+00:01:09,194 --> 00:01:11,915
+for rest, care, and choosing to stop.
 
 20
-00:01:05,750 --> 00:01:09,250
-the importer to ten exported metric types, including power,
+00:01:11,915 --> 00:01:15,413
+Fairplay describes nearly one hundred racers and burros at
 
 21
-00:01:09,250 --> 00:01:12,750
-stride, ground contact, speed and energy. The private local
+00:01:15,413 --> 00:01:18,911
+its event: a small community with a story worth
 
 22
-00:01:12,750 --> 00:01:16,250
-dashboard shows those actual records. Here, a fictional public
+00:01:18,911 --> 00:01:19,300
+sharing.
 
 23
-00:01:16,250 --> 00:01:19,750
-course protects the exact location and biometrics. The
-illustrated
+00:01:20,200 --> 00:01:24,109
+The project starts with a practical question: when a
 
 24
-00:01:19,750 --> 00:01:23,250
-team moves by recorded time, with pauses and gaps
+00:01:24,109 --> 00:01:28,018
+team stops racing, how do we keep both teammates
 
 25
-00:01:23,250 --> 00:01:26,750
-preserved. Streamlit tells the story; Grafana provides the full
+00:01:28,018 --> 00:01:31,927
+accounted for? Fairplay's guidance makes runners responsible for arranging
 
 26
-00:01:26,750 --> 00:01:30,250
-metric and map view. The watch measures the runner.
+00:01:31,927 --> 00:01:35,836
+transportation off the course. Imagine the runner has returned,
 
 27
-00:01:30,250 --> 00:01:33,750
-It cannot tell us how Miles feels.
+00:01:35,836 --> 00:01:38,876
+but the burro's handoff is still unconfirmed.
 
 28
-00:01:35,250 --> 00:01:39,128
-Now rehearse a fictional withdrawal. The runner asks for
+00:01:38,876 --> 00:01:41,916
+A single completed checkbox hides that uncertainty.
 
 29
-00:01:39,128 --> 00:01:43,007
-support. A handler requests qualified review. A proposed trailer
+00:01:41,916 --> 00:01:45,825
+This prototype rehearses the return process with separate human
 
 30
-00:01:43,007 --> 00:01:46,885
-has one animal slot, but a fictional companion requirement
+00:01:45,825 --> 00:01:49,300
+and animal records, transport checks, and explicit confirmations.
 
 31
-00:01:46,885 --> 00:01:50,764
-needs two. The runner returns. A runner-only policy immediately
+00:01:50,200 --> 00:01:54,347
+Here is where Siva actually ran, reconstructed from his
 
 32
-00:01:50,764 --> 00:01:54,642
-closes the incident. That is the seeded fault on
+00:01:54,347 --> 00:01:58,495
+Apple Watch GPS. His selected workout recorded nine point
 
 33
-00:01:54,642 --> 00:01:58,521
-the left. The repaired system on the right stays
+00:01:58,495 --> 00:02:02,642
+seven seven kilometers over one hour, forty minutes, and
 
 34
-00:01:58,521 --> 00:02:02,399
-open: the burro handoff is unknown, review is pending
+00:02:02,642 --> 00:02:06,789
+eighteen seconds. The illustrated Siva-and-Miles marker moves along that
 
 35
-00:02:02,399 --> 00:02:06,278
-and feasible transport has not been approved. A duplicate
+00:02:06,789 --> 00:02:10,936
+real route. Streamlit provides the interactive replay; Grafana shows
 
 36
-00:02:06,278 --> 00:02:10,156
-report is ignored. A delayed checkpoint observation cannot
-invent
+00:02:10,936 --> 00:02:15,084
+the map and ten exported metric types, including heart
 
 37
-00:02:10,156 --> 00:02:14,035
-a return confirmation. Move the timeline forward. Only when
+00:02:15,084 --> 00:02:17,849
+rate, power, stride, speed, and energy.
 
 38
-00:02:14,035 --> 00:02:17,913
-the configured identities, review and transport confirmations
-are all
+00:02:17,849 --> 00:02:20,153
+These measurements describe Siva's effort.
 
 39
-00:02:17,913 --> 00:02:21,792
-present can the incident resolve. This is coordination logic.
+00:02:20,153 --> 00:02:24,300
+Miles did not wear a tracking or biometric sensor.
 
 40
-00:02:21,792 --> 00:02:25,670
-It gives no animal-handling or clinical instructions.
+00:02:25,200 --> 00:02:29,770
+Codex helped research the domain, import the watch data,
 
 41
-00:02:30,250 --> 00:02:33,417
-Codex connected the domain research to executable code: typed
+00:02:29,770 --> 00:02:34,340
+build the application and dashboards, and implement and test
 
 42
-00:02:33,417 --> 00:02:36,583
-events, a deterministic reducer, a separate evidence oracle and
+00:02:34,340 --> 00:02:38,910
+the return logic. The design turns a broad concern
 
 43
-00:02:36,583 --> 00:02:39,750
-an interactive replay. The deliberately faulty baseline requires
-only
+00:02:38,910 --> 00:02:43,481
+into something software can check: what evidence is still
 
 44
-00:02:39,750 --> 00:02:42,917
-a runner return. The repair requires separate evidence for
+00:02:43,481 --> 00:02:48,051
+missing for each teammate? OpenAI's gpt-oss model, hosted on
 
 45
-00:02:42,917 --> 00:02:46,083
-both teammates and the configured care constraints. The saved
+00:02:48,051 --> 00:02:52,621
+Fireworks, proposed five scenarios within predefined failure categories, using
 
 46
-00:02:46,083 --> 00:02:49,250
-regression command really fails for the baseline and passes
+00:02:52,621 --> 00:02:57,191
+public source summaries. Python and Pydantic validate their structure.
 
 47
-00:02:49,250 --> 00:02:52,417
-for the repaired policy. This is a reproducible design
+00:02:57,191 --> 00:03:00,238
+Each proposal still requires factual review.
 
 48
-00:02:52,417 --> 00:02:55,583
-exercise, not a claim that the original race replay
+00:03:00,238 --> 00:03:04,300
+ImageGen created the illustrations; Deepgram supplies the narration.
 
 49
-00:02:55,583 --> 00:02:58,750
-had this bug or that a real emergency occurred.
+00:03:05,200 --> 00:03:07,548
+Now move through the rehearsal.
 
 50
-00:03:00,250 --> 00:03:03,972
-Run the same one hundred synthetic protocol cases against
+00:03:07,548 --> 00:03:11,774
+We deliberately introduced a faulty version that closes the
 
 51
-00:03:03,972 --> 00:03:07,694
-both policies. The faulty policy produces eighty-seven false
-closures.
+00:03:11,774 --> 00:03:14,122
+case when the runner returns.
 
 52
-00:03:07,694 --> 00:03:11,417
-The repaired policy produces zero. Another one hundred fifty
+00:03:14,122 --> 00:03:18,348
+The repaired version stays open while the burro's handoff
 
 53
-00:03:11,417 --> 00:03:15,139
-seeds also pass, using the same scenario grammar. These
+00:03:18,348 --> 00:03:20,696
+or required review is missing.
 
 54
-00:03:15,139 --> 00:03:18,861
-results measure the specified software protocol, not animal
-welfare
+00:03:20,696 --> 00:03:24,922
+It also checks delayed reports, incorrect identities, and transport
 
 55
-00:03:18,861 --> 00:03:22,583
-or real-world safety. OpenTelemetry records sanitized spans.
-Prometheus exposes
+00:03:24,922 --> 00:03:29,148
+constraints. In one hundred generated test cases, the faulty
 
 56
-00:03:22,583 --> 00:03:26,306
-operational metrics. Grafana shows evaluation outcomes, model
-token usage
+00:03:29,148 --> 00:03:31,496
+version closed eighty-seven cases incorrectly.
 
 57
-00:03:26,306 --> 00:03:30,028
-and latency. Every result has inspectable evidence, with a
+00:03:31,496 --> 00:03:35,253
+After the repair, that count fell to zero.
 
 58
-00:03:30,028 --> 00:03:33,750
-separate oracle rather than the reducer grading itself.
+00:03:35,253 --> 00:03:39,010
+One hundred fifty additional generated cases also passed.
 
 59
-00:03:35,250 --> 00:03:39,276
-OpenAI's open-weight GPT OSS model ran on Fireworks: five
+00:03:39,010 --> 00:03:43,236
+These results test the software's defined behavior; field validation
 
 60
-00:03:39,276 --> 00:03:43,301
-structured fictional proposals in six point eight nine seconds.
+00:03:43,236 --> 00:03:44,175
+remains ahead.
 
 61
-00:03:43,301 --> 00:03:47,327
-Only public summaries entered the request. No Health, GPS
+00:03:45,200 --> 00:03:47,601
+Observability makes the process inspectable.
 
 62
-00:03:47,327 --> 00:03:51,353
-or heart rate did. Yet valid JSON invented race-rule
+00:03:47,601 --> 00:03:51,924
+Grafana displays evaluation outcomes, OpenTelemetry traces, and the measured
 
 63
-00:03:51,353 --> 00:03:55,379
-claims. The demo flags examples and keeps every proposal
+00:03:51,924 --> 00:03:54,806
+model call's latency and token usage.
 
 64
-00:03:55,379 --> 00:03:59,404
-pending human review. Pydantic checks structure, not truth. AI
+00:03:54,806 --> 00:03:57,207
+Prometheus-format metrics expose application counters.
 
 65
-00:03:59,404 --> 00:04:03,430
-cannot approve actions or diagnose distress.
+00:03:57,207 --> 00:04:01,530
+Guardrails reject malformed proposals, unknown source identifiers, and requests
 
 66
-00:04:05,250 --> 00:04:09,321
-Private watch evidence stays in local SQLite. Public summaries
+00:04:01,530 --> 00:04:05,852
+for automatic intervention. Unsupported claims are flagged for review.
 
 67
-00:04:09,321 --> 00:04:13,393
-take a separate path to bounded scenario exploration. Streamlit,
+00:04:05,852 --> 00:04:10,175
+The scenario model receives only approved public source summaries;
 
 68
-00:04:13,393 --> 00:04:17,464
-Grafana, OpenTelemetry and Prometheus expose the behavior. Codex
-built
+00:04:10,175 --> 00:04:14,497
+no GPS or heart-rate samples are sent to it.
 
 69
-00:04:17,464 --> 00:04:21,536
-and tested it. ImageGen created the illustrations. Deepgram
-created
+00:04:14,497 --> 00:04:18,820
+Raw watch files and credentials remain outside the public
 
 70
-00:04:21,536 --> 00:04:25,607
-this synthetic narration without voice cloning. Credentials
-remain outside
+00:04:18,820 --> 00:04:19,300
+repository.
 
 71
-00:04:25,607 --> 00:04:29,679
-the repository. The technology map distinguishes actual use,
-rate-limited
+00:04:20,200 --> 00:04:23,241
+Ethical AI here supports learning and preparation.
 
 72
-00:04:29,679 --> 00:04:33,750
-adapters and future options.
+00:04:23,241 --> 00:04:27,151
+The watch cannot tell us how Miles feels, and
 
 73
-00:04:35,250 --> 00:04:38,607
-Now validate the idea with organizers, runners, handlers and
+00:04:27,151 --> 00:04:31,061
+the model has no authority to approve care decisions.
 
 74
-00:04:38,607 --> 00:04:41,964
-veterinary professionals. Practice support before racing. Track
-both returns.
+00:04:31,061 --> 00:04:34,102
+Handlers, race officials, and veterinarians retain judgment.
 
 75
-00:04:41,964 --> 00:04:45,321
-Debrief voluntarily afterward. Human support requests are not
-diagnoses.
+00:04:34,102 --> 00:04:38,012
+The next step is community collaboration: preserving verified local
 
 76
-00:04:45,321 --> 00:04:48,679
-Animal concerns need observation and qualified judgment. A real
+00:04:38,012 --> 00:04:41,922
+stories, helping newcomers understand the sport, and teaching respect
 
 77
-00:04:48,679 --> 00:04:52,036
-race opened a new Codex use case: rehearse software
+00:04:41,922 --> 00:04:44,963
+for animals, with consent and community ownership.
 
 78
-00:04:52,036 --> 00:04:55,393
-assumptions while keeping care with people. Two teammates. One
+00:04:44,963 --> 00:04:48,873
+The prototype needs authenticated permissions and field evaluation before
 
 79
-00:04:55,393 --> 00:04:58,750
-return plan.
+00:04:48,873 --> 00:04:52,783
+operational use. Codex helped turn Siva's experience into a
+
+80
+00:04:52,783 --> 00:04:56,693
+working foundation for that vision: keeping a living tradition
+
+81
+00:04:56,693 --> 00:04:59,300
+alive through understanding, partnership, and care.

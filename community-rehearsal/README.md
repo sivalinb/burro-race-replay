@@ -1,14 +1,16 @@
 # Siva & Miles: Burro Race Rehearsal
 
-**Two teammates. One return plan.** A runner returning can hide an unfinished animal handoff. This prototype makes that broken assumption visible and lets organizers rehearse the coordination before trusting the software.
+**Keeping a living tradition alive.** I am Siva, the runner; Miles is the name of my burro. This Codex project begins with our real Apple Watch replay and asks how a small sporting community could share its history, welcome newcomers and prepare support for both teammates.
 
 ![Siva and Miles, an illustrated reconstruction](assets/siva-and-miles.png)
 
-My original Apple Watch replay became the foundation for an unusual Codex project: a race-support simulator that keeps separate evidence for the runner, the burro, qualified review and feasible transport. It combines my recorded effort with explicitly fictional care incidents. The incident is a design exercise; it is not an allegation about a real event or a failure found in the original replay application.
+Pack burro racing connects endurance and patient human–animal partnership with mining-town heritage. Fairplay’s organized race began in 1949; Colorado recognized the sport as its summer heritage sport in 2012. The project builds on the knowledge of runners, handlers, organizers and volunteers already keeping that culture alive. [Project introduction](docs/PROJECT_OVERVIEW.md) follows the current film’s story without a narration script or viewing walkthrough.
 
-[Five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) · [Illustrated Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) · [Passing CI](https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695)
+The concrete software question is: **when the runner returns, is the whole team accounted for?** The rehearsal keeps separate evidence for the runner, the burro, any configured review and feasible transport. Support incidents are explicitly staged design exercises, not accounts of an emergency or a defect found in the original replay application.
 
-Drive viewer access remains private pending the owner’s approval for link sharing.
+[Current five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) · [Illustrated project introduction](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) · [Verified CI run](https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529)
+
+The repository is public. The Google Doc and video currently require owner-granted Drive access.
 
 ## Try it
 
@@ -34,10 +36,11 @@ The story follows eight pages: **Start → Watch replay → Rehearse → Evals �
 | 9.77 km; 1h 40m 18s; 5,975 GPS observations; 1,201 HR samples | Aggregate counts from my selected real Apple Watch workout |
 | Ten exported numeric metric types | Local import includes power, speed, stride, ground contact, vertical oscillation, steps, distance, HR and two energy measures |
 | Public course, sensor charts and care events | Fictional preview fixtures, clearly labeled |
+| Current film and illustrated Google Doc | Real recorded Frederick, Colorado course and approved visual captures of actual workout metrics; support incidents remain rehearsals |
 | Siva and Miles illustration following timestamps | An animated reconstruction, not footage or an animal sensor |
 | Companion requirement | Fictional handler-entered input, not an official race rule or an assertion about Miles |
 
-Raw Health exports, exact real course, biometrics, local databases and credentials are excluded from this repository. The importer selects a single specified workout and matching numeric Watch samples. It does not retain unrelated health records. See [private import instructions](docs/QUICKSTART.md).
+Raw Health exports, GPS coordinate files, raw heart-rate samples, local databases and credentials are excluded from this repository. The current film shows the real recorded map and metric views, with male synthetic narration. Its route is not a fictional course. A fresh public setup uses fictional fixtures unless the owner imports their own selected workout. The importer excludes unrelated health records. See [private import instructions](docs/QUICKSTART.md).
 
 ## What Codex made possible
 
@@ -45,7 +48,7 @@ Codex connected a personal race replay to a systems problem: runner-only resolut
 
 A live **OpenAI gpt-oss-120b model on Fireworks** proposed five structured fictional failure families using only public source summaries. The final call used 1,206 input tokens, 1,226 output tokens and 6.89 seconds. Source review exposed unsupported attributions even in valid JSON. Phrase checks flag examples; all proposals still require human factual review. The simulator tests a predefined failure family, not the entire generated narrative.
 
-Separate OpenAI Responses and Mistral adapters are implemented; their live generation attempts returned HTTP 429. Their presence is not counted as successful use. Deepgram Aura provides disclosed synthetic video narration; ImageGen created the illustrations. The [technology map](docs/TECHNOLOGIES.md) names where each component was used and what remains a future option.
+Separate OpenAI Responses and Mistral adapters are implemented; their live generation attempts returned HTTP 429. Their presence is not counted as successful use. Deepgram Aura 2 Orpheus provides the current film’s disclosed male synthetic narration; ImageGen created the illustrations. The [technology map](docs/TECHNOLOGIES.md) names where each component was used and what remains a future option.
 
 ## Measured software result
 
@@ -74,9 +77,9 @@ Streamlit provides the story. SQLite retains selected local watch evidence and s
 
 ## Care and community
 
-Fairplay’s organized burro racing began in 1949 and recalls mining heritage. WPBA recommendations describe a runner and burro finishing as a team, prohibit riding, and emphasize humane treatment. Published race examples extend beyond Colorado to Arizona, California, New Mexico and Tennessee; this is not an exhaustive or current calendar. Local event procedures vary. The mining claim-race origin is a legend, not a verified founding event. [Primary source notes](docs/SOURCES.md) distinguish history, recommendations and our hypotheses.
+Fairplay’s organized burro racing began in 1949 and recalls mining heritage. WPBA recommendations describe a runner and burro finishing as a team, prohibit riding, and emphasize humane treatment. Published race examples extend beyond Colorado to Arizona, California, New Mexico, Tennessee and Idaho; this is not an exhaustive calendar. Local event procedures vary. The mining claim-race origin is a legend, not a verified founding event. [Primary source notes](docs/SOURCES.md) distinguish history, recommendations and our hypotheses.
 
-Animal concerns require direct observation and qualified review. A human support request is voluntary and is not a diagnosis. HR, pace and stops cannot tell this prototype how Miles or the runner feels. The community vision includes practice before racing, separate return evidence during support, and a private, voluntary debrief afterward. Organizer, handler, runner and veterinary interviews have not yet validated these needs.
+Animal concerns require direct observation and qualified review. A human support request is voluntary and is not a diagnosis. HR, pace and stops cannot tell this prototype how Miles or the runner feels. The next step is co-design with organizers, handlers, runners and veterinary professionals, followed by an agreed rehearsal pilot. Longer term, Codex could help small clubs maintain event-specific preparation tools, source-checked newcomer guides and permission-based archives of local stories and photographs. Communities would choose what to share and how their traditions are represented. These are goals for validation, not benefits already measured.
 
 ![Illustrated community vision](assets/community.png)
 

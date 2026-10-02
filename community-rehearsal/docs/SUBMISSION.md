@@ -1,10 +1,13 @@
 # Submission links
 
-- [Public repository](https://github.com/sivalinb/burro-race-replay/tree/main/community-rehearsal)
+- [Public repository](https://github.com/sivalinb/burro-race-replay)
+- [Project introduction](PROJECT_OVERVIEW.md)
 - [Five-minute video](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view)
 - [Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit)
-- [Passing CI](https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695)
+- [Verified CI run](https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529)
 
-Drive viewing access is private until the owner approves link sharing. The video and document are complete.
+The repository is public. The Google Doc and video currently require owner-granted Drive access.
 
-The Google Doc contains the brief explanation, architecture, technology map, evidence and sources. The five-minute film includes synthetic narration and actual application capture. Raw Health exports, exact real course and biometric readings remain local.
+The Google Doc is a six-page illustrated project introduction aligned to the current video’s conceptual flow: tradition and partnership, the coordination problem, the real Watch replay, Codex and AI technology, measured evaluations and observability, ethical care, and a community-led long-term vision. It contains no narration script, timed viewing guide or click-by-click walkthrough. It links directly to project code, technology details, evaluation evidence, security notes and primary sources.
+
+The current five-minute film includes an opening agenda, Deepgram Aura 2 Orpheus male narration, the actual recorded Frederick, Colorado map and workout metric captures. Miles is explicitly identified as the burro. Support incidents are staged rehearsals. Raw Health exports and sample files remain outside the public repository; the film shows approved visual captures.

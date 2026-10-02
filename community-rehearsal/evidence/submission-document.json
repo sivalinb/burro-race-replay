@@ -1,5 +1,7 @@
 {
   "google_doc_url": "https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit",
+  "title": "Siva & Miles \u2014 Keeping a Living Tradition Alive \u2014 Project Introduction",
+  "current_video_version": 2,
   "native_page_count": 6,
   "all_pages_visually_inspected": true,
   "inline_images": 4,
@@ -17,16 +19,13 @@
       "columns": 2
     },
     {
-      "rows": 13,
+      "rows": 12,
       "columns": 3
-    },
-    {
-      "rows": 6,
-      "columns": 2
     }
   ],
   "owner_person_chip_verified": true,
-  "video_rich_link_verified": true,
+  "current_video_rich_link_verified": true,
+  "real_frederick_map_in_document": true,
   "protected_controls_detected": false,
-  "sharing": "Private; public viewer approval pending"
+  "sharing": "Owner only; existing permissions preserved"
 }

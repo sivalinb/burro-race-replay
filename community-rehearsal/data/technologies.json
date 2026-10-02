@@ -69,13 +69,13 @@
     "Technology": "GitHub Actions",
     "Status": "Published workflow passed",
     "Where": "Regression suite, protocol evaluations and public-artifact secret scan",
-    "Evidence": "https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695"
+    "Evidence": "https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529"
   },
   {
-    "Technology": "Deepgram Aura text to speech",
+    "Technology": "Deepgram Aura 2 Orpheus text to speech",
     "Status": "Used for video narration",
-    "Where": "Disclosed synthetic narration without voice cloning",
-    "Evidence": "Nine generated narration segments; evidence/narration.json"
+    "Where": "Disclosed male synthetic narration for the current five-minute film, without voice cloning",
+    "Evidence": "Nine generated segments; approved script including narrated distance/duration totals; no raw GPS or HR samples; evidence/narration.json"
   },
   {
     "Technology": "Pinecone and Neo4j",
