@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_no_false_closure_at_runner_return ____________________
+
+    def test_no_false_closure_at_runner_return():
+        legacy = os.environ.get("BURRO_TEST_LEGACY") == "1"
+>       assert reconcile(flagship(), 160, legacy=legacy).status == "OPEN", "Animal return remains unconfirmed"
+E       AssertionError: Animal return remains unconfirmed
+E       assert 'RESOLVED' == 'OPEN'
+E         
+E         - OPEN
+E         + RESOLVED
+
+tests/test_regression_before_after.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regression_before_after.py::test_no_false_closure_at_runner_return
+1 failed in 0.06s

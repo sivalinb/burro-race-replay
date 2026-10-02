@@ -1,0 +1,105 @@
+{
+  "provider": "Fireworks",
+  "model": "accounts/fireworks/models/gpt-oss-120b",
+  "exploration": {
+    "candidates": [
+      {
+        "title": "Burro left at handoff because trailer was full",
+        "failure_kind": "missing_burro_handoff",
+        "explanation": "The incident tracker records only the runner reaching the checkpoint. The runner\u2019s trailer was already at its maximum load (a common limit in pack\u2011burro races) and the burro could not be loaded. Because the system does not monitor trailer capacity, the burro was left behind and never logged as handed off, violating the team\u2011based recommendation of the WPBA that a runner and burro travel together.",
+        "source_ids": [
+          "wpba_rules",
+          "burro_history"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Late burro report masked by delayed checkpoint transmission",
+        "failure_kind": "late_report",
+        "explanation": "A checkpoint radio message from the runner arrived 15 minutes after the official cutoff, but the burro\u2019s GPS tag (not captured by the runner\u2011only tracker) showed the animal arrived 30 minutes late. The system assumed the team was on time because it only logged the runner\u2019s delayed message, missing the burro\u2019s tardiness.",
+        "source_ids": [
+          "wpba_rules",
+          "wpba_about"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Burro identity swapped at checkpoint, runner\u2011only log unchanged",
+        "failure_kind": "wrong_identity",
+        "explanation": "At a mid\u2011race checkpoint two burros were mistakenly exchanged. The runner\u2011only incident tracker kept the original runner\u2019s ID, so the handoff appeared correct. Because the system does not verify animal identity, the swap went unnoticed, contradicting WPBA recommendations that each runner\u2011burro pair is a distinct team and ignoring donkey\u2011behaviour research that emphasizes individual companion bonds.",
+        "source_ids": [
+          "wpba_rules",
+          "donkey_behaviour"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Trailer overload caused hidden burro abandonment",
+        "failure_kind": "capacity_conflict",
+        "explanation": "The runner\u2019s trailer was loaded with extra equipment beyond the typical capacity described in WPBA guidance. When the burro attempted to board, the trailer could not accommodate it, and the burro was forced to stay at the checkpoint. The runner\u2011only tracker logged the runner\u2019s departure but missed the capacity conflict that left the animal behind.",
+        "source_ids": [
+          "wpba_rules",
+          "burro_history"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Handler\u2011entered companion requirement violated without detection",
+        "failure_kind": "companion_conflict",
+        "explanation": "A fictional race rule entered by the handler required each runner to travel with a pre\u2011designated companion burro that had been paired during registration. The runner\u2011only incident system does not capture this handler\u2011entered constraint, so a runner who swapped to a different burro passed the tracker\u2019s checks, creating a hidden companion conflict despite the WPBA\u2019s emphasis on consistent runner\u2011burro teams and donkey\u2011behaviour evidence of individual companion needs.",
+        "source_ids": [
+          "wpba_rules",
+          "donkey_behaviour"
+        ],
+        "human_review": true,
+        "simulated": true
+      }
+    ],
+    "uncertainty": "The public sources describe general recommendations and historical context but do not specify exact capacity numbers, checkpoint communication protocols, or the exact format of a handler\u2011entered companion field. Therefore, the scenarios rely on typical race practices inferred from the sources and may not match every local rule set."
+  },
+  "grounding_review": [
+    {
+      "candidate_index": 0,
+      "flags": [
+        "Sources do not establish a common trailer capacity limit"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 1,
+      "flags": [
+        "No event-specific cutoff was supplied",
+        "No burro tracking sensor is present in this project"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 2,
+      "flags": [],
+      "requires_human_review": true,
+      "status": "No phrase flags; human review still required"
+    },
+    {
+      "candidate_index": 3,
+      "flags": [
+        "Sources do not specify typical transport capacity"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 4,
+      "flags": [
+        "A handler-entered care requirement is not an official race rule"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    }
+  ]
+}

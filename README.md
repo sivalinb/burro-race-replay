@@ -1,3 +1,13 @@
+# New: Siva & Miles — Burro Race Rehearsal
+
+**When the runner returns, is the whole team accounted for?**
+
+The [community rehearsal demo](community-rehearsal/README.md) extends this personal Apple Watch replay with a typed support simulator, measured before/after evals, AI scenario exploration, ethical care boundaries and complete local Grafana observability.
+
+![Illustrated Siva and Miles](community-rehearsal/assets/siva-and-miles.png)
+
+Try the eight-page Streamlit story, inspect the [technology map](community-rehearsal/docs/TECHNOLOGIES.md), and reproduce **87 → 0 false closures across the same 100 synthetic protocol cases**. Real watch evidence stays local; public course readings and all support incidents are fictional. [Submission links](community-rehearsal/data/submission-links.json) connect the five-minute demo and Google Doc when available.
+
 # Burro Race Replay · Siva & Miles
 
 A personal race journal inside **Grafana**: native panels at the top analyze distance, duration, heart rate, pace, elevation and kilometer splits. A simple animated course replay at the bottom follows Siva and Miles along the recorded timestamps. The illustrated team is based on supplied race and portrait photos, with the face revised using the clearer reference portraits.

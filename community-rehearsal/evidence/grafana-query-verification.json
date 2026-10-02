@@ -1,0 +1,23 @@
+[
+  {
+    "dashboard": "burro-community-watch",
+    "panels": 24,
+    "query_count": 27,
+    "errors": [],
+    "frames": 27
+  },
+  {
+    "dashboard": "burro-community-public",
+    "panels": 24,
+    "query_count": 27,
+    "errors": [],
+    "frames": 27
+  },
+  {
+    "dashboard": "burro-community-ops",
+    "panels": 7,
+    "query_count": 7,
+    "errors": [],
+    "frames": 7
+  }
+]

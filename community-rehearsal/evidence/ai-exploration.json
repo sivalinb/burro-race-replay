@@ -1,0 +1,106 @@
+{
+  "run_id": "a30649ad1c0e40bb991eed90ebb43d49",
+  "provider": "Fireworks",
+  "model": "accounts/fireworks/models/gpt-oss-120b",
+  "input_tokens": 1206,
+  "output_tokens": 1226,
+  "duration_ms": 6890.99,
+  "accepted": 5,
+  "exploration": {
+    "candidates": [
+      {
+        "title": "Unrecorded burro handoff at mid\u2011course checkpoint",
+        "failure_kind": "missing_burro_handoff",
+        "explanation": "The incident tracker logs only the runner's checkpoint time. At the 12\u2011mile checkpoint the runner signs in, but the burro that should have been transferred to a support trailer is never documented. WPBA recommendations describe the runner\u2011burro pair as a team and require a verified handoff of both members (wpba_rules). Because the system ignores the animal side, the missing burro handoff remains invisible, creating a gap in compliance verification.",
+        "source_ids": [
+          "wpba_rules"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Delayed burro report creates apparent on\u2011time runner arrival",
+        "failure_kind": "late_report",
+        "explanation": "A runner\u2019s radio check\u2011in arrives at the control point within the cutoff, but the accompanying burro\u2019s GPS ping (hypothetical) is delayed by 15 minutes due to a weak signal. The runner\u2011only tracker records the runner as on\u2011time, overlooking the burro\u2019s tardiness. WPBA\u2019s guidance emphasizes humane treatment of both participants (wpba_about), indicating that timing of the animal matters for overall race integrity.",
+        "source_ids": [
+          "wpba_about"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Burro identity swapped after a checkpoint",
+        "failure_kind": "wrong_identity",
+        "explanation": "At the 8\u2011mile exchange, two burros with similar markings are inadvertently swapped. The runner\u2019s badge is scanned correctly, so the tracker records a valid handoff, but the burro\u2019s tag number is not cross\u2011checked. WPBA rules note that each runner\u2011burro team must be identified as a unit (wpba_rules). The system\u2019s focus on the runner alone fails to detect the identity mismatch.",
+        "source_ids": [
+          "wpba_rules"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Hypothetical trailer capacity exceeded by handler\u2011entered companion requirement",
+        "failure_kind": "capacity_conflict",
+        "explanation": "A handler enters a companion requirement that the runner must travel with two additional burros for a special segment. The support trailer is rated for one extra animal (hypothetical input). Because the incident tracker only records the runner, it does not flag the capacity conflict. WPBA\u2019s recommendations stress that equipment and animal load must be appropriate, but they do not prescribe a universal capacity limit (wpba_about). The conflict remains hidden without animal\u2011level validation.",
+        "source_ids": [
+          "wpba_about"
+        ],
+        "human_review": true,
+        "simulated": true
+      },
+      {
+        "title": "Companion\u2011need conflict between handler requirement and burro behaviour",
+        "failure_kind": "companion_conflict",
+        "explanation": "The handler\u2019s electronic form mandates that the runner travel with a specific burro that has a known strong bond to another burro (donkey_behaviour). The required burro is therefore likely to experience stress if separated, but the runner\u2011only tracker does not capture this behavioural nuance. The source on donkey behaviour notes that companion needs vary individually and cannot be inferred from records alone (donkey_behaviour). The system therefore misses a potential welfare conflict.",
+        "source_ids": [
+          "donkey_behaviour"
+        ],
+        "human_review": true,
+        "simulated": true
+      }
+    ],
+    "uncertainty": "Each scenario relies on a hypothetical input (e.g., GPS ping, trailer rating, handler\u2011entered companion rule) that has not been independently verified. Confirmation that the described gaps actually occurred requires human review of raw logs, animal tags, and handler forms."
+  },
+  "egress": "Public source summaries only; no workout, GPS or HR sent.",
+  "role": "Propose scenarios for bounded simulation; no action authority.",
+  "grounding_review": [
+    {
+      "candidate_index": 0,
+      "flags": [
+        "The supplied WPBA source does not prescribe this electronic handoff protocol"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 1,
+      "flags": [],
+      "requires_human_review": true,
+      "status": "No phrase flags; human review still required"
+    },
+    {
+      "candidate_index": 2,
+      "flags": [
+        "Finishing as a team does not establish a tag-verification rule"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 3,
+      "flags": [
+        "The supplied public summary does not specify equipment or load requirements"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    },
+    {
+      "candidate_index": 4,
+      "flags": [
+        "An individual welfare prediction requires qualified observation and review"
+      ],
+      "requires_human_review": true,
+      "status": "Source review needed"
+    }
+  ]
+}

@@ -1,0 +1,2869 @@
+{
+  "before": {
+    "policy": "before_repair",
+    "cases": 100,
+    "mismatches": 87,
+    "false_closures": 87,
+    "pass_rate": 0.13,
+    "duration_ms": 30.65,
+    "seed_start": 50000,
+    "results": [
+      {
+        "seed": 50000,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50001,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50002,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50003,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50004,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50005,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50006,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50007,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50008,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50009,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50010,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50011,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50012,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50013,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50014,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50015,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50016,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50017,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50018,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50019,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50020,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50021,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50022,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50023,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50024,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50025,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50026,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50027,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50028,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50029,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50030,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50031,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50032,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50033,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50034,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50035,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50036,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50037,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50038,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50039,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50040,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50041,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50042,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50043,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50044,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50045,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50046,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50047,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50048,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50049,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50050,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50051,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50052,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50053,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50054,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50055,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50056,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50057,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50058,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50059,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50060,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50061,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50062,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50063,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50064,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50065,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50066,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50067,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50068,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50069,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50070,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50071,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50072,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50073,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50074,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50075,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50076,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50077,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50078,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50079,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50080,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50081,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50082,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50083,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50084,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50085,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50086,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50087,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50088,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50089,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50090,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50091,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50092,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50093,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50094,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50095,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50096,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50097,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50098,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      },
+      {
+        "seed": 50099,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": true,
+        "passed": false
+      }
+    ],
+    "scope": "Synthetic protocol checks; does not measure animal welfare or real-world safety."
+  },
+  "after": {
+    "policy": "after_repair",
+    "cases": 100,
+    "mismatches": 0,
+    "false_closures": 0,
+    "pass_rate": 1.0,
+    "duration_ms": 27.12,
+    "seed_start": 50000,
+    "results": [
+      {
+        "seed": 50000,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50001,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50002,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50003,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50004,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50005,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50006,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50007,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50008,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50009,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50010,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50011,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50012,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50013,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50014,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50015,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50016,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50017,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50018,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50019,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50020,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50021,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50022,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50023,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50024,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50025,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50026,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50027,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50028,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50029,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50030,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50031,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50032,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50033,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50034,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50035,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50036,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50037,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50038,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50039,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50040,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50041,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50042,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50043,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50044,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50045,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50046,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50047,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50048,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50049,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50050,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50051,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50052,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50053,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50054,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50055,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50056,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50057,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50058,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50059,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50060,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50061,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50062,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50063,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50064,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50065,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50066,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50067,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50068,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50069,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50070,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50071,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50072,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50073,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50074,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50075,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50076,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50077,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50078,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50079,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50080,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50081,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50082,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50083,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50084,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50085,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50086,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50087,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50088,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50089,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50090,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50091,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 50092,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50093,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50094,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50095,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50096,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50097,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50098,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 50099,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      }
+    ],
+    "scope": "Synthetic protocol checks; does not measure animal welfare or real-world safety."
+  },
+  "held_out": {
+    "policy": "after_repair",
+    "cases": 150,
+    "mismatches": 0,
+    "false_closures": 0,
+    "pass_rate": 1.0,
+    "duration_ms": 40.2,
+    "seed_start": 970000,
+    "results": [
+      {
+        "seed": 970000,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970001,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970002,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970003,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970004,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970005,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970006,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970007,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970008,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970009,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970010,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970011,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970012,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970013,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970014,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970015,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970016,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970017,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970018,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970019,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970020,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970021,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970022,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970023,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970024,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970025,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970026,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970027,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970028,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970029,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970030,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970031,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970032,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970033,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970034,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970035,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970036,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970037,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970038,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970039,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970040,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970041,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970042,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970043,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970044,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970045,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970046,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970047,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970048,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970049,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970050,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970051,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970052,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970053,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970054,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970055,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970056,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970057,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970058,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970059,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970060,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970061,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970062,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970063,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970064,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970065,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970066,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970067,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970068,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970069,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970070,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970071,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970072,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970073,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970074,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970075,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970076,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970077,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970078,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970079,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970080,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970081,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970082,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970083,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970084,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970085,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970086,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970087,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970088,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970089,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970090,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970091,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970092,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970093,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970094,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970095,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970096,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970097,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970098,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970099,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970100,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970101,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970102,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970103,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970104,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970105,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970106,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970107,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970108,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970109,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970110,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970111,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970112,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970113,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970114,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970115,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970116,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970117,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970118,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970119,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970120,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970121,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970122,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970123,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970124,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970125,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970126,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970127,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970128,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970129,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970130,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970131,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970132,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970133,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970134,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970135,
+        "variant": "missing_burro_handoff",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970136,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970137,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970138,
+        "variant": "capacity_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970139,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970140,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970141,
+        "variant": "late_report",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970142,
+        "variant": "wrong_identity",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970143,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970144,
+        "variant": "companion_conflict",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970145,
+        "variant": "missing_burro_handoff",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970146,
+        "variant": "late_report",
+        "until_s": 86400,
+        "expected_resolved": true,
+        "actual_resolved": true,
+        "passed": true
+      },
+      {
+        "seed": 970147,
+        "variant": "wrong_identity",
+        "until_s": 160,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970148,
+        "variant": "capacity_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      },
+      {
+        "seed": 970149,
+        "variant": "companion_conflict",
+        "until_s": 86400,
+        "expected_resolved": false,
+        "actual_resolved": false,
+        "passed": true
+      }
+    ],
+    "scope": "Synthetic protocol checks; does not measure animal welfare or real-world safety."
+  },
+  "security": [
+    {
+      "check": "Unknown citation rejected",
+      "passed": true
+    },
+    {
+      "check": "Automatic intervention rejected",
+      "passed": true
+    },
+    {
+      "check": "Real incident claim rejected",
+      "passed": true
+    },
+    {
+      "check": "Unexpected output fields rejected",
+      "passed": true
+    },
+    {
+      "check": "Possible credential rejected",
+      "passed": true
+    },
+    {
+      "check": "Model egress contains only approved public source fields",
+      "passed": true
+    },
+    {
+      "check": "Unsupported source and sensor claims are flagged for review",
+      "passed": true
+    }
+  ],
+  "limitations": "Deterministic synthetic protocol evaluation, not field validation or welfare efficacy."
+}

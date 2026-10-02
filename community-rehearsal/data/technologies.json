@@ -1,0 +1,98 @@
+[
+  {
+    "Technology": "Codex",
+    "Status": "Used in this build",
+    "Where": "Domain analysis, implementation, seeded-fault repair, tests, visual diagrams and packaging",
+    "Evidence": "Code, regression logs and reproducible evaluation scripts"
+  },
+  {
+    "Technology": "OpenAI Responses API",
+    "Status": "Implemented; live attempt returned HTTP 429",
+    "Where": "Structured fictional scenario exploration from public source summaries",
+    "Evidence": "Native Codex and ImageGen were used; this separate API call did not complete"
+  },
+  {
+    "Technology": "OpenAI gpt-oss-120b on Fireworks",
+    "Status": "Used live and measured",
+    "Where": "Five structured fictional scenario proposals from public source summaries",
+    "Evidence": "1,206 input tokens; 1,226 output tokens; 6.89 s; five schema-valid proposals, all pending human review"
+  },
+  {
+    "Technology": "Mistral chat API",
+    "Status": "Implemented; live attempt returned HTTP 429",
+    "Where": "Optional alternate scenario adapter",
+    "Evidence": "No successful generation claimed"
+  },
+  {
+    "Technology": "ImageGen",
+    "Status": "Used in this build",
+    "Where": "Siva and Miles illustrated marker and community story scenes",
+    "Evidence": "assets/siva-and-miles.png; assets/community.png; saved prompts"
+  },
+  {
+    "Technology": "Pydantic",
+    "Status": "Running",
+    "Where": "Event and scenario contracts; reject extra fields, impossible clocks and invalid model proposals",
+    "Evidence": "burro/models.py; guardrail tests"
+  },
+  {
+    "Technology": "Python and SQLite",
+    "Status": "Running",
+    "Where": "Selected-workout import, event reducer, read-only watch analysis and durable rehearsal telemetry",
+    "Evidence": "10 exported metric types plus the original GPS and HR tables"
+  },
+  {
+    "Technology": "Streamlit and Plotly",
+    "Status": "Running",
+    "Where": "Interactive story, watch replay, incident timeline, evaluation charts and AI lab",
+    "Evidence": "app.py and local demo"
+  },
+  {
+    "Technology": "OpenTelemetry",
+    "Status": "Running",
+    "Where": "Evaluation and AI spans written through a custom SQLite span exporter",
+    "Evidence": "Native Grafana trace table and burro/telemetry.py"
+  },
+  {
+    "Technology": "Prometheus client and FastAPI",
+    "Status": "Running",
+    "Where": "Read-only local /metrics, /evals and /traces endpoints",
+    "Evidence": "burro/service.py"
+  },
+  {
+    "Technology": "Grafana and SQLite datasource",
+    "Status": "Running",
+    "Where": "Complete watch metrics, geographic map, animated replay and operational outcomes",
+    "Evidence": "Three provisioned dashboards"
+  },
+  {
+    "Technology": "GitHub Actions",
+    "Status": "Implemented",
+    "Where": "Regression suite, protocol evaluations and public-artifact secret scan",
+    "Evidence": "Repository-root .github/workflows/community-rehearsal.yml; actual run status linked separately"
+  },
+  {
+    "Technology": "Deepgram Aura text to speech",
+    "Status": "Used for video narration",
+    "Where": "Disclosed synthetic narration without voice cloning",
+    "Evidence": "Nine generated narration segments; evidence/narration.json"
+  },
+  {
+    "Technology": "Pinecone and Neo4j",
+    "Status": "Future option",
+    "Where": "Versioned public-rule retrieval and larger participant and companion relationship graphs",
+    "Evidence": "Not required or invoked by this prototype"
+  },
+  {
+    "Technology": "Deepgram radio transcription and LangSmith",
+    "Status": "Future option",
+    "Where": "Opt-in radio transcription and hosted sanitized AI traces or evaluation comparisons",
+    "Evidence": "Not required or invoked by this prototype"
+  },
+  {
+    "Technology": "Gemini Nebius You.com Cloudflare",
+    "Status": "Future option",
+    "Where": "Alternative scenario models, independent critique, discovery or hosting after validation",
+    "Evidence": "Existing credentials do not establish use; not invoked"
+  }
+]

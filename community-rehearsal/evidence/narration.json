@@ -1,0 +1,79 @@
+{
+  "provider": "Deepgram",
+  "purpose": "Disclosed synthetic video narration",
+  "health_data_sent": false,
+  "scenes": [
+    {
+      "scene": 1,
+      "model": "aura-2-thalia-en",
+      "bytes": 206208,
+      "duration_ms": 16365.06,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 2,
+      "model": "aura-2-thalia-en",
+      "bytes": 177984,
+      "duration_ms": 8565.57,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 3,
+      "model": "aura-2-thalia-en",
+      "bytes": 276624,
+      "duration_ms": 20607.3,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 4,
+      "model": "aura-2-thalia-en",
+      "bytes": 302544,
+      "duration_ms": 23102.3,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 5,
+      "model": "aura-2-thalia-en",
+      "bytes": 207504,
+      "duration_ms": 15973.5,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 6,
+      "model": "aura-2-thalia-en",
+      "bytes": 235584,
+      "duration_ms": 17865.17,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 7,
+      "model": "aura-2-thalia-en",
+      "bytes": 169056,
+      "duration_ms": 13267.33,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 8,
+      "model": "aura-2-thalia-en",
+      "bytes": 188784,
+      "duration_ms": 14635.79,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    },
+    {
+      "scene": 9,
+      "model": "aura-2-thalia-en",
+      "bytes": 168048,
+      "duration_ms": 12861.19,
+      "text_source": "docs/VIDEO_SCRIPT.md",
+      "voice_cloned": false
+    }
+  ]
+}
