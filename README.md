@@ -6,7 +6,7 @@ The [community rehearsal demo](community-rehearsal/README.md) extends this perso
 
 ![Illustrated Siva and Miles](community-rehearsal/assets/siva-and-miles.png)
 
-Try the eight-page Streamlit story, inspect the [technology map](community-rehearsal/docs/TECHNOLOGIES.md), and reproduce **87 → 0 false closures across the same 100 synthetic protocol cases**. Real watch evidence stays local; public course readings and all support incidents are fictional. [Submission links](community-rehearsal/data/submission-links.json) connect the five-minute demo and Google Doc when available.
+Try the eight-page Streamlit story, inspect the [technology map](community-rehearsal/docs/TECHNOLOGIES.md), and reproduce **87 → 0 false closures across the same 100 synthetic protocol cases**. Real watch evidence stays local; public course readings and all support incidents are fictional. [Submission links](community-rehearsal/data/submission-links.json) connect the completed five-minute demo and illustrated Google Doc. Drive files remain private pending the owner’s approval for viewer link sharing.
 
 # Burro Race Replay · Siva & Miles
 

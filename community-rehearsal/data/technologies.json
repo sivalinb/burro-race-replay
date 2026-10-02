@@ -67,9 +67,9 @@
   },
   {
     "Technology": "GitHub Actions",
-    "Status": "Implemented",
+    "Status": "Published workflow passed",
     "Where": "Regression suite, protocol evaluations and public-artifact secret scan",
-    "Evidence": "Repository-root .github/workflows/community-rehearsal.yml; actual run status linked separately"
+    "Evidence": "https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695"
   },
   {
     "Technology": "Deepgram Aura text to speech",

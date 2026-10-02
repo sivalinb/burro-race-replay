@@ -1,0 +1,32 @@
+{
+  "google_doc_url": "https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit",
+  "native_page_count": 6,
+  "all_pages_visually_inspected": true,
+  "inline_images": 4,
+  "tables": [
+    {
+      "rows": 5,
+      "columns": 2
+    },
+    {
+      "rows": 4,
+      "columns": 3
+    },
+    {
+      "rows": 4,
+      "columns": 2
+    },
+    {
+      "rows": 13,
+      "columns": 3
+    },
+    {
+      "rows": 6,
+      "columns": 2
+    }
+  ],
+  "owner_person_chip_verified": true,
+  "video_rich_link_verified": true,
+  "protected_controls_detected": false,
+  "sharing": "Private; public viewer approval pending"
+}

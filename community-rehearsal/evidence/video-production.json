@@ -1,0 +1,85 @@
+{
+  "duration_seconds": 300.02,
+  "resolution": "1600x900",
+  "codec": "H.264 / AAC",
+  "subtitles": "Burned in and separate SRT; approximate phrase timing",
+  "narration": "Deepgram Aura 2, disclosed synthetic voice, no voice cloning",
+  "private_watch_data_in_video": false,
+  "public_replay": "Explicitly fictional",
+  "grafana_marker_movement_verified": true,
+  "chapters": [
+    {
+      "chapter": 1,
+      "duration_seconds": 30,
+      "narration_speed": 1.206,
+      "actual_application_capture": false
+    },
+    {
+      "chapter": 2,
+      "duration_seconds": 25,
+      "narration_speed": 1.262,
+      "actual_application_capture": false
+    },
+    {
+      "chapter": 3,
+      "duration_seconds": 40,
+      "narration_speed": 1.197,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 4,
+      "duration_seconds": 55,
+      "narration_speed": 1,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 5,
+      "duration_seconds": 30,
+      "narration_speed": 1.213,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 6,
+      "duration_seconds": 35,
+      "narration_speed": 1.172,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 7,
+      "duration_seconds": 30,
+      "narration_speed": 1,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 8,
+      "duration_seconds": 30,
+      "narration_speed": 1.104,
+      "actual_application_capture": true
+    },
+    {
+      "chapter": 9,
+      "duration_seconds": 25,
+      "narration_speed": 1.192,
+      "actual_application_capture": false
+    }
+  ],
+  "bytes": 16398303,
+  "quality_review": {
+    "checked_frames_seconds": [
+      8,
+      67,
+      88,
+      126,
+      145,
+      199,
+      218,
+      230,
+      239,
+      260,
+      285
+    ],
+    "timeline_aligned": true,
+    "navigation_loading_removed": true,
+    "chapter_count": 9
+  }
+}

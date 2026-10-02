@@ -6,6 +6,10 @@
 
 My original Apple Watch replay became the foundation for an unusual Codex project: a race-support simulator that keeps separate evidence for the runner, the burro, qualified review and feasible transport. It combines my recorded effort with explicitly fictional care incidents. The incident is a design exercise; it is not an allegation about a real event or a failure found in the original replay application.
 
+[Five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) · [Illustrated Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) · [Passing CI](https://github.com/sivalinb/burro-race-replay/actions/runs/36962754695)
+
+Drive viewer access remains private pending the owner’s approval for link sharing.
+
 ## Try it
 
 Requires Python 3.12. No API key is required for replay, the simulator, recorded AI results or evaluations.
