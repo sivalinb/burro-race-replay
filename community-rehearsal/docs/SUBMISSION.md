@@ -6,7 +6,7 @@
 - [Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit)
 - [Verified CI run](https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529)
 
-The repository is public. The Google Doc and video currently require owner-granted Drive access.
+The repository is public. Anyone with the link can view the Google Doc and video.
 
 The Google Doc is a six-page illustrated project introduction aligned to the current video’s conceptual flow: tradition and partnership, the coordination problem, the real Watch replay, Codex and AI technology, measured evaluations and observability, ethical care, and a community-led long-term vision. It contains no narration script, timed viewing guide or click-by-click walkthrough. It links directly to project code, technology details, evaluation evidence, security notes and primary sources.
 

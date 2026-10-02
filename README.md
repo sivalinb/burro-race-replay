@@ -10,7 +10,7 @@ Read the [project introduction](community-rehearsal/docs/PROJECT_OVERVIEW.md), [
 
 The seeded software comparison is reproducible: **87 → 0 false closures across the same 100 synthetic protocol cases**, with another 150 seeds passing. These are software results, not measured welfare benefits. The long-term vision is community-led preparation, respectful newcomer education and permission-based local history, with care decisions kept with people.
 
-This repository is public. The Google Doc and video currently require owner-granted Drive access. [Submission resources](community-rehearsal/docs/SUBMISSION.md) link the full package.
+This repository is public. Anyone with the link can view the Google Doc and video. [Submission resources](community-rehearsal/docs/SUBMISSION.md) link the full package.
 
 # Burro Race Replay · Siva & Miles
 

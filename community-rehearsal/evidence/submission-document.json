@@ -27,5 +27,13 @@
   "current_video_rich_link_verified": true,
   "real_frederick_map_in_document": true,
   "protected_controls_detected": false,
-  "sharing": "Owner only; existing permissions preserved"
+  "sharing": "Anyone with the link; Viewer",
+  "public_permission": {
+    "type": "anyone",
+    "role": "reader",
+    "emailAddress": null,
+    "domain": null,
+    "displayName": null,
+    "allowFileDiscovery": false
+  }
 }

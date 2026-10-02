@@ -54,4 +54,4 @@ The aim is clearer preparation, easier volunteer coordination and more people le
 
 [Public project and code](../README.md) · [Current five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) · [Illustrated Google Doc](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) · [Primary source notes](SOURCES.md).
 
-The repository is public. The Google Doc and video currently require owner-granted Drive access.
+The repository is public. Anyone with the link can view the Google Doc and video.

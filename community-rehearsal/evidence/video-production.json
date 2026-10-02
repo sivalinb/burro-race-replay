@@ -165,6 +165,14 @@
     "file_id": "18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ",
     "verified_size_bytes": 22671922,
     "verified_title": "Siva & Miles \u2014 Keeping a Living Tradition Alive \u2014 5 minute demo.mp4",
-    "permission_readback": "Owner only; existing sharing settings preserved"
+    "permission_readback": "Anyone with the link; Viewer",
+    "public_permission": {
+      "type": "anyone",
+      "role": "reader",
+      "emailAddress": null,
+      "domain": null,
+      "displayName": null,
+      "allowFileDiscovery": false
+    }
   }
 }

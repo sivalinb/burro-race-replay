@@ -10,7 +10,7 @@ The concrete software question is: **when the runner returns, is the whole team 
 
 [Current five-minute film](https://drive.google.com/file/d/18jezVCzsCnh6iv7E_mOolzl-FNVlQxzZ/view) · [Illustrated project introduction](https://docs.google.com/document/d/1mOBDcrNaLblxCMaE1zvC-aZIFczav-zIV4z5xgSdvmU/edit) · [Verified CI run](https://github.com/sivalinb/burro-race-replay/actions/runs/36964434529)
 
-The repository is public. The Google Doc and video currently require owner-granted Drive access.
+The repository is public. Anyone with the link can view the Google Doc and video.
 
 ## Try it
 
