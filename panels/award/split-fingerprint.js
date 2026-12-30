@@ -13,7 +13,7 @@ for(let i=0;i<(km?.length || 0);i++) {
 }
 const full=rows.filter(r=>!r.partial), partial=rows.filter(r=>r.partial);
 const slow=full.reduce((best,row)=>!best||row.value[1]>best.value[1]||row.value[1]===best.value[1]&&row.value[2]<best.value[2]?row:best,null);
-const item=(row)=>({...row,itemStyle:{color:row===slow?'#ffb77f':row.partial?'#e9bd98':'#a3c9ee',borderColor:'#14202f',borderWidth:1.5}});
+const item=(row)=>({...row,itemStyle:{color:row===slow?'#ffb77f':row.partial?'#e9bd98':'#a6cbff',borderColor:'#14202f',borderWidth:1.5}});
 const displayPace=p=>{const seconds=Math.round(p*60);return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');};
 return {
   backgroundColor:'transparent',
@@ -25,7 +25,7 @@ return {
   xAxis:{type:'value',min:0,name:'Positive climb (m)',nameLocation:'middle',nameGap:30,axisLine:{lineStyle:{color:'#353b45'}},splitLine:{lineStyle:{color:'#2d323a',type:'dotted'}},axisLabel:{color:'#bec6d0'}},
   yAxis:{type:'value',name:'Elapsed min/km',nameLocation:'middle',nameGap:48,axisLine:{lineStyle:{color:'#353b45'}},splitLine:{lineStyle:{color:'#2d323a',type:'dotted'}},axisLabel:{color:'#bec6d0',formatter:v=>displayPace(v)}},
   series:[
-    {name:'Full kilometer',type:'scatter',symbol:'circle',symbolSize:20,itemStyle:{color:'#a3c9ee'},data:full.map(item),label:{show:true,position:'top',formatter:p=>String(p.value[2]),color:'#f1f5f9',fontFamily:'Helvetica Neue, Arial, sans-serif'},labelLayout:{hideOverlap:true}},
+    {name:'Full kilometer',type:'scatter',symbol:'circle',symbolSize:20,itemStyle:{color:'#a6cbff'},data:full.map(item),label:{show:true,position:'top',formatter:p=>String(p.value[2]),color:'#f1f5f9',fontFamily:'Helvetica Neue, Arial, sans-serif'},labelLayout:{hideOverlap:true}},
     {name:'Partial split',type:'scatter',symbol:'diamond',symbolSize:19,itemStyle:{color:'#e9bd98'},data:partial.map(item),label:{show:true,position:'top',formatter:p=>String(p.value[2])+'*',color:'#e9bd98',fontFamily:'Helvetica Neue, Arial, sans-serif'}}
   ],
   graphic:rows.length===0?[{type:'text',left:'center',top:'middle',style:{text:'No splits with both pace and climb available',fill:'#bec6d0',font:'16px Georgia'}}]:[],

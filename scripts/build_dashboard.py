@@ -227,11 +227,33 @@ def build(edition="original"):
         options['onInit'] = (extras / 'insights.js').read_text() + '\n' + options['onInit']
         for p in dashboard['panels'][:-1]:
             p['gridPos']['y'] += 61
-            # Native panels retain Grafana's real layout; darker ink reads on the light theme.
-            colors = {'#BFE1C1':'#A3C9EE','#FFC77C':'#E9BD98','#F299A5':'#FFB77F','#B3A2FF':'#B8A9C4'}
+            # Match the replay stat cards by metric family; retain the native visualizations,
+            # native field units, thresholds, tooltips and all query behavior.
+            palette = {101:'#8bd9cc',102:'#ffca92',103:'#f0a3b8',104:'#c5b9ee',
+                       105:'#f0a3b8',106:'#a6cbff',107:'#c1d69d',108:'#a6cbff'}
             color = p.get('fieldConfig',{}).get('defaults',{}).get('color',{})
-            if color.get('fixedColor') in colors:
-                color['fixedColor'] = colors[color['fixedColor']]
+            if p['id'] in palette:
+                color['fixedColor'] = palette[p['id']]
+            if p['type'] == 'stat':
+                icons = {101:'↔',102:'◷',103:'♥',104:'◇'}
+                p['title'] = icons[p['id']] + '  ' + p['title']
+                p['options'].update(orientation='auto', wideLayout=False, justifyMode='center',
+                                    text={'titleSize':13,'valueSize':30})
+            elif p['type'] == 'timeseries':
+                p['fieldConfig']['defaults']['custom'].update(fillOpacity=14,gradientMode='opacity')
+            elif p['type'] == 'table':
+                color_by_name = {'Distance':palette[101], 'Elapsed':palette[102],
+                                 'Pace':palette[106], 'Mean HR':palette[103], 'Climb':palette[107]}
+                width_by_name = {'Km':45,'Coverage':95,'Distance':101,'Elapsed':99,'Pace':101,'Mean HR':95,'Climb':88}
+                for override in p['fieldConfig']['overrides']:
+                    name = override['matcher']['options']
+                    override['properties'].append({'id':'custom.width','value':width_by_name[name]})
+                    color = color_by_name.get(name)
+                    if color:
+                        override['properties'].extend([
+                            {'id':'color','value':{'mode':'fixed','fixedColor':color}},
+                            {'id':'custom.cellOptions','value':{'type':'color-text'}}
+                        ])
         note, chart, care, companion = editorial_panels()
         sync_panels = []
         for pid, ref, title, frag, grid in [

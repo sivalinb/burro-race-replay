@@ -70,6 +70,14 @@ class AwardTests(unittest.TestCase):
         self.assertEqual(panels[202]['type'],'volkovlabs-echarts-panel')
         self.assertTrue(all(p['gridPos']['y'] >=57 for p in award['panels'] if 101<=p['id']<=110))
         self.assertEqual(len(award['panels']), 19)
+        expected = {101:'#8bd9cc',102:'#ffca92',103:'#f0a3b8',104:'#c5b9ee',
+                    105:'#f0a3b8',106:'#a6cbff',107:'#c1d69d',108:'#a6cbff'}
+        for pid, ink in expected.items():
+            self.assertEqual(panels[pid]['fieldConfig']['defaults']['color']['fixedColor'],ink)
+        for pid in range(101,105):
+            self.assertEqual(panels[pid]['type'],'stat')
+            self.assertEqual(panels[pid]['options']['text']['valueSize'],30)
+        self.assertEqual(panels[105]['fieldConfig']['defaults']['custom']['spanNulls'],False)
         self.assertEqual(len(installer.dashboard_targets(award,source_uid=builder.AWARD_SOURCE_UID)),23)
         with self.assertRaises(RuntimeError):
             installer.dashboard_targets(award)

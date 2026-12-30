@@ -21,6 +21,10 @@ The project began with my recorded Apple Watch workout: **9.77 km in 1:40:18** (
 
 *The care notebook and companion analytics are illustrative; no separate sensor was fitted to Miles. The unitless hydration index has no diagnostic or care threshold.*
 
+![Native Grafana statistics, timelines and split table for the fictional replay](docs/images/award-analysis.jpg)
+
+*Metric colors follow the same families throughout: distance, duration, pace, heart rate, elevation and energy. Color identifies a signal, never a veterinary assessment. All values in this analysis screenshot are generated demo data.*
+
 **Try it yourself:** [Run the Grafana edition or generate an offline interactive preview](docs/golden-grot.md) · [The story, design choices and reproducibility](docs/award-story.md) · [Automated checks](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml).
 
 The original replay and community rehearsal are preserved below. The award edition is an opt-in dashboard with its own UID, built from source. Raw Watch exports and precise course data stay local; the examples use generated fixtures only.

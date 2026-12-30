@@ -6,9 +6,9 @@ const get=(a,i)=>typeof a?.get==='function'?a.get(i):a?.[i];
 const times=v('elapsed_s');
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const metrics=[
- {key:'fictional_pace_min_km',name:'Simulated burro pace · min/km',color:'#e9bd98'},
- {key:'fictional_hr_bpm',name:'Simulated burro HR · bpm',color:'#ffb77f'},
- {key:'fictional_hydration_index',name:'Imaginary hydration index · unitless',color:'#a3c9ee'}
+ {key:'fictional_pace_min_km',name:'Simulated burro pace · min/km',color:'#a6cbff'},
+ {key:'fictional_hr_bpm',name:'Simulated burro HR · bpm',color:'#f0a3b8'},
+ {key:'fictional_hydration_index',name:'Imaginary hydration index · unitless',color:'#c5b9ee'}
 ];
 const data=metrics.map(m=>Array.from({length:times?.length||0},(_,i)=>{
  const t=get(times,i),n=get(v(m.key),i);return [finite(t)?t/60:null,finite(n)?n:null];
