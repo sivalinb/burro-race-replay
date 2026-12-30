@@ -99,7 +99,7 @@ function frames(tables, vector = false) {
 }
 
 function fixture({vector = false, synthetic = 1, reducedMotion = true, raceChanges = {}, points: customPoints, award=false, customSplits=[], customHR, customCompanion=[]} = {}) {
-  const awardHtml=award?panelHtml.replace('class="br waiting"', 'class="br waiting award"').replace('<section class="course"', '<div class="award-layout"><section class="course"').replace('</section>\n  <footer','</section>'+fs.readFileSync(path.join(path.dirname(panelPath),'../award/insights.html'),'utf8')+'</div>\n  <footer'):panelHtml;
+  const awardHtml=award?panelHtml.replace('class="br waiting"', 'class="br waiting award"').replace('<section class="course"', fs.readFileSync(path.join(path.dirname(panelPath),'../award/debrief.html'),'utf8')+'<div class="award-layout"><section class="course"').replace('</section>\n  <footer','</section>'+fs.readFileSync(path.join(path.dirname(panelPath),'../award/insights.html'),'utf8')+'</div>\n  <footer'):panelHtml;
   const {nodes, root, html} = templateDom(awardHtml);
   const race = {
     title: 'Fictional fixture', start_time: '2026-01-01T00:00:00Z', source: 'Fixture Watch',

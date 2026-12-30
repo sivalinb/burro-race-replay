@@ -8,6 +8,9 @@ I’m Siva, and Miles is my burro (donkey). Together, we race on foot in a Color
 
 *Public demonstration: real Grafana 12.1.1 and native read-only SQLite plugin, fictional generated workout data, real credited USGS topography. This is an invented course, not my recorded route. The native Grafana/SQLite installation and browser interactions also passed on December 30, 2026; see the verification record.*
 
+### Grounded in a real outing
+The project began with my recorded Apple Watch workout: **9.77 km in 1:40:18** (approximately 10:16/km elapsed average), with 5,975 GPS and 1,201 runner heart-rate observations. The [previously published workout summary](community-rehearsal/docs/PROJECT_OVERVIEW.md#grounded-in-my-real-run) is now surfaced directly in the dashboard. These are real, rounded summary statistics; the animation and example numbers below them use generated fictional data. My exact route and heart-rate samples remain local, and Miles was not independently instrumented.
+
 ### Follow the race in three moments
 
 1. **Find the slow kilometer.** Jump to the slowest complete kilometer, see elapsed pace and climbing together, and distinguish time spent paused from the remaining elapsed time.

@@ -105,3 +105,18 @@
  .award button:hover,.award select:hover{background:#2d323a}
  /* Map control chrome must stay opaque over the pale basemap. */
  .award .map-controls button,.award .map-corner{background:#181b21;border-color:#515762}
+
+/* Question-first evidence: one horizontal row, reusing existing replay controls. */
+.award-debrief{border-top:1px solid #353b45;border-bottom:1px solid #353b45;margin:9px 0 15px;padding:7px 0 11px;background:transparent}
+.award .debrief-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 7px}
+.award .debrief-head strong{display:block;font:600 19px/1.2 "Avenir Next",Arial,sans-serif;color:#f1f5f9;margin-top:2px}
+.award .debrief-head small{color:#bec6d0;font-size:11px;max-width:48%;text-align:right}
+.award .debrief-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.award .debrief-moments>div{min-width:0;border-right:1px solid #353b45;padding-right:12px}
+.award .debrief-moments>div:last-child{border-right:0;padding-right:0}
+.award .debrief-moments button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;text-align:left;border:0;border-bottom:1px solid #353b45;background:transparent;color:#a3c9ee;font:600 13px/1.2 "Helvetica Neue",Arial,sans-serif;padding:5px 0}
+.award .debrief-moments button span{color:#ffb77f}
+.award .debrief-moments button:hover{background:#2d323a}
+.award .debrief-moments button:disabled{opacity:.55;cursor:default}
+.award .debrief-moments small{display:block;color:#bec6d0;font-size:11px;line-height:1.4;margin-top:5px}
+@container(max-width:780px){.award .debrief-moments{grid-template-columns:1fr;gap:5px}.award .debrief-moments>div{border:0;padding:0}.award .debrief-head{display:block}.award .debrief-head small{max-width:100%;text-align:left}}

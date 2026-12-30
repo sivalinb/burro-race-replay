@@ -22,3 +22,12 @@ Images are resized and compressed for the local dashboard; source dates and cred
 are preserved. The demo's mathematical tracks are invented. They do not follow a
 validated trail and must not be used for navigation. The actual private GPS route
 is displayed separately via the existing OpenStreetMap map behavior.
+
+## Published workout aggregates
+
+The small public-workout-summary.json file records only the rounded, previously
+published aggregate from the [project overview](../../community-rehearsal/docs/PROJECT_OVERVIEW.md#grounded-in-my-real-run).
+The dashboard computes approximate elapsed average pace as elapsed seconds divided by
+reported kilometers; this is not moving pace and says nothing about animal fitness.
+The demo database is independent and entirely fictional. Exact GPS points, raw
+heart-rate readings and private workout files are not included.

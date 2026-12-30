@@ -7,6 +7,8 @@ No private workout data was needed or used to create the award examples.
 ## What changes
 
 - A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels use Grafana’s native dark canvas; the custom panels have transparent backgrounds. The introduction and toolbar link directly to the public GitHub project.
+- The introduction links to the previously published real workout summary (9.77 km, 1:40:18 elapsed; calculated 10:16/km elapsed average). Exact GPS and HR samples stay local. Displayed replay data provenance is independently labelled.
+- A question-first debrief above the map uses the same existing replay calculation and jump controls, without new queries or invented findings.
 - Replay first, with a responsive side panel showing the latest recorded route sample
   and independently recent runner HR at the current cursor.
 - Three jump buttons: slowest full kilometer, first recorded watch pause, longest
