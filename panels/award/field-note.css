@@ -1,0 +1,6 @@
+
+.field-note{position:relative;min-height:130px;padding:10px 18px;background:linear-gradient(90deg,#25271f 0%,#25271f 47%,#25271fdd 60%,#25271f33 100%),url("__ARCHIVE_PHOTO__") right 23%/45% auto no-repeat;color:#eadfc4;border:1px solid #625743;border-top:3px solid #caa46d;font-family:"Gill Sans","Trebuchet MS",Arial,sans-serif}
+.field-note .field-kicker,.field-note .field-mode{font:700 10px/1.3 ui-monospace,"Courier New",monospace;letter-spacing:.8px;color:#caa46d}
+.field-note h2{margin:3px 0;font:500 28px/1.1 Charter,Georgia,serif;color:#eadfc4}
+.field-note p{margin:2px 0 6px;color:#d9cbb0;font:13px/1.4 "Gill Sans","Trebuchet MS",Arial,sans-serif;max-width:79ch;width:60%}
+.field-note .archive-credit{position:absolute;bottom:6px;right:12px;background:#25271fdb;color:#eadfc4;font:10px Georgia,serif;padding:4px}

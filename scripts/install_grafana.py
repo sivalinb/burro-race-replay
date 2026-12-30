@@ -23,6 +23,8 @@ SOURCE_TYPE = "frser-sqlite-datasource"
 PLUGIN_VERSIONS = {"gapit-htmlgraphics-panel": "2.2.3", SOURCE_TYPE: "4.0.6"}
 REQUIRED_TABLES = {"A": "race", "B": "route_points", "C": "splits", "D": "heart_rate"}
 NATIVE_REFS = {f"N{i}" for i in range(1, 11)}
+AWARD_REFS = {"G1", "G2", "G3", "G4", "G5"}
+from build_dashboard import AWARD_UID, AWARD_SOURCE_UID, AWARD_PLUGIN_VERSIONS
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -32,7 +34,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def check_source(existing, db_path):
+def check_source(existing, db_path, source_uid=SOURCE_UID):
     """Only reuse the exact read-only source this installer would create."""
     data = existing.get("jsonData", {})
     expected = (
@@ -45,7 +47,7 @@ def check_source(existing, db_path):
     )
     if not expected:
         raise RuntimeError(
-            f"Existing data source {SOURCE_UID} has a conflicting type, path, or security configuration. "
+            f"Existing data source {source_uid} has a conflicting type, path, or security configuration. "
             "No conflicting data source was changed. Use its existing database path, or resolve the conflict in Grafana first."
         )
 
@@ -69,7 +71,7 @@ def check_query_results(response, refs, label, require_count=False):
         # Empty frames/columns are valid for unavailable heart rate and an empty-state dashboard.
 
 
-def dashboard_targets(dashboard, allow_segment_queries=False):
+def dashboard_targets(dashboard, allow_segment_queries=False, source_uid=SOURCE_UID):
     targets = []
 
     def visit(panels):
@@ -80,16 +82,19 @@ def dashboard_targets(dashboard, allow_segment_queries=False):
     visit(dashboard.get("panels", []))
     refs = [target.get("refId") for target in targets]
     expected = set(REQUIRED_TABLES) | NATIVE_REFS
+    if dashboard.get("uid") == AWARD_UID:
+        expected |= AWARD_REFS
     extras = set(refs) - expected
     if not expected.issubset(refs) or (extras and not (allow_segment_queries and all(isinstance(ref, str) and re.fullmatch(r'N10_S[1-9][0-9]*', ref) for ref in extras))):
-        raise RuntimeError("The built dashboard must contain race queries A–D and native panel queries N1–N10. Rebuild it before installing.")
+        raise RuntimeError("The built dashboard must contain the edition's required race, native and award query references. Rebuild it before installing.")
     if len(set(refs)) != len(refs):
         raise RuntimeError("The built dashboard has duplicate query references. Rebuild it before installing.")
     replay = [p for p in dashboard.get('panels', []) if p.get('type') == 'gapit-htmlgraphics-panel']
-    if len(replay) != 1 or {t.get('refId') for t in replay[0].get('targets', [])} != set(REQUIRED_TABLES):
-        raise RuntimeError("The animated replay panel must retain its four queries A–D.")
+    replay_refs = set(REQUIRED_TABLES) | ({"G5"} if dashboard.get("uid") == AWARD_UID else set())
+    if len(replay) != 1 or {t.get('refId') for t in replay[0].get('targets', [])} != replay_refs:
+        raise RuntimeError("The animated replay panel must retain A–D and, for the award edition, fictional companion query G5.")
     for target in targets:
-        if target.get("datasource") != {"type": SOURCE_TYPE, "uid": SOURCE_UID}:
+        if target.get("datasource") != {"type": SOURCE_TYPE, "uid": source_uid}:
             raise RuntimeError("The built dashboard references an unexpected data source. Rebuild it before installing.")
         sql = target.get('rawQueryText', '').strip()
         if not re.match(r'^SELECT\b', sql, re.IGNORECASE) or ';' in sql.rstrip(';') or sql != target.get('queryText', '').strip():
@@ -164,6 +169,7 @@ def configure_geomap_segments(dashboard, response):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", choices=["original", "award"], default="original")
     parser.add_argument("--url", default=os.environ.get("GRAFANA_URL", "http://127.0.0.1:3000"))
     parser.add_argument("--db", required=True, help="Absolute SQLite path visible to the Grafana server (container path for Docker)")
     parser.add_argument("--user", default=os.environ.get("GRAFANA_USER"))
@@ -171,6 +177,9 @@ def main():
     parser.add_argument("--overwrite", action="store_true", help="Update the matching dashboard UID; never changes a conflicting data source")
     parser.add_argument("--dry-run", action="store_true", help="Print the plan without authentication or network calls")
     args = parser.parse_args()
+    dashboard_uid = AWARD_UID if args.edition == "award" else DASHBOARD_UID
+    source_uid = AWARD_SOURCE_UID if args.edition == "award" else SOURCE_UID
+    plugin_versions = {**PLUGIN_VERSIONS, **AWARD_PLUGIN_VERSIONS} if args.edition == "award" else PLUGIN_VERSIONS
     if not Path(args.db).is_absolute():
         parser.error("--db must be an absolute path visible to the Grafana server")
     address = urllib.parse.urlsplit(args.url)
@@ -178,25 +187,25 @@ def main():
             or address.username or address.password or address.query or address.fragment):
         parser.error("--url must be an HTTP(S) Grafana base URL without credentials, query, or fragment")
     base = args.url.rstrip("/")
-    path = ROOT / "dashboards" / (DASHBOARD_UID + ".json")
+    path = ROOT / "dashboards" / (dashboard_uid + ".json")
     if not path.is_file():
         raise RuntimeError("Build the dashboard first: python3 scripts/build_dashboard.py")
     dashboard = json.loads(path.read_text(encoding="utf-8"))
-    if dashboard.get("uid") != DASHBOARD_UID:
+    if dashboard.get("uid") != dashboard_uid:
         raise RuntimeError("The built dashboard has an unexpected UID. Rebuild it before installing.")
-    targets = dashboard_targets(dashboard)
+    targets = dashboard_targets(dashboard, source_uid=source_uid)
     source = {
-        "uid": SOURCE_UID,
-        "name": "Burro Race · Local Workout",
+        "uid": source_uid,
+        "name": "Burro Race · Award Workout" if args.edition == "award" else "Burro Race · Local Workout",
         "type": SOURCE_TYPE,
         "access": "proxy",
         "isDefault": False,
         "jsonData": {"path": args.db, "pathOptions": "mode=ro", "attachLimit": 0},
     }
     if args.dry_run:
-        print(json.dumps({"grafana": base, "plugins": PLUGIN_VERSIONS, "data_source": source,
-                          "dashboard": DASHBOARD_UID, "folder": "Burro Race", "overwrite": args.overwrite,
-                          "native_panels": 10, "native_panel_types": ["stat", "timeseries", "barchart", "table", "geomap"],
+        print(json.dumps({"grafana": base, "plugins": plugin_versions, "data_source": source,
+                          "dashboard": dashboard_uid, "folder": "Burro Race", "overwrite": args.overwrite,
+                          "native_panels": 10, "award_community_panels": 4 if args.edition == "award" else 0, "native_panel_types": ["stat", "timeseries", "barchart", "table", "geomap"],
                           "time_range": "Read selected workout start/end from query A before saving",
                           "geomap": "One filtered route layer/query per connected segment; no coordinates embedded in dashboard JSON"}, indent=2))
         return
@@ -231,15 +240,15 @@ def main():
             raise RuntimeError(f"Grafana returned a non-JSON response for {endpoint}. Check the API base URL.") from None
 
     # Resolve conflicts before installing plugins or creating any resources.
-    existing = api("/api/datasources/uid/" + SOURCE_UID, missing_ok=True)
+    existing = api("/api/datasources/uid/" + source_uid, missing_ok=True)
     if existing:
-        check_source(existing, args.db)
-    current = api("/api/dashboards/uid/" + DASHBOARD_UID, missing_ok=True)
+        check_source(existing, args.db, source_uid)
+    current = api("/api/dashboards/uid/" + dashboard_uid, missing_ok=True)
     if current and not args.overwrite:
-        raise RuntimeError(f"Dashboard {DASHBOARD_UID} already exists. Pass --overwrite to update it intentionally.")
+        raise RuntimeError(f"Dashboard {dashboard_uid} already exists. Pass --overwrite to update it intentionally.")
 
     plugins = {plugin["id"] for plugin in api("/api/plugins")}
-    for plugin, version in PLUGIN_VERSIONS.items():
+    for plugin, version in plugin_versions.items():
         if plugin not in plugins:
             if not args.install_plugins:
                 raise RuntimeError(f"Missing {plugin}. Install it in Grafana or pass --install-plugins with server-admin credentials.")
@@ -258,14 +267,14 @@ def main():
     schema_queries = []
     for ref, table in REQUIRED_TABLES.items():
         sql = f"SELECT COUNT(*) AS row_count FROM {table}"
-        schema_queries.append({"refId": ref, "datasource": {"uid": SOURCE_UID, "type": SOURCE_TYPE},
+        schema_queries.append({"refId": ref, "datasource": {"uid": source_uid, "type": SOURCE_TYPE},
                                "queryType": "table", "rawQueryText": sql, "queryText": sql, "timeColumns": []})
     check_query_results(query(schema_queries), REQUIRED_TABLES, "Schema", require_count=True)
     core_response = query([t for t in targets if t['refId'] in REQUIRED_TABLES])
     check_query_results(core_response, REQUIRED_TABLES, "Animated replay")
     query_range = apply_workout_time(dashboard, core_response)
     configure_geomap_segments(dashboard, core_response)
-    targets = dashboard_targets(dashboard, allow_segment_queries=True)
+    targets = dashboard_targets(dashboard, allow_segment_queries=True, source_uid=source_uid)
     native_targets = [t for t in targets if t['refId'] not in REQUIRED_TABLES]
     check_query_results(query(native_targets), [t['refId'] for t in native_targets], "Native panel")
 

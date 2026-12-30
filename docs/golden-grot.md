@@ -1,0 +1,100 @@
+# Golden Grot edition: Siva & Miles
+
+**Status:** Separate dark Colorado field journal and read-only datasource; fictional-only preview.
+The original dashboard UID, default build, default demo and install behavior are retained.
+No private workout data was needed or used to create the award examples.
+
+## What changes
+
+- Replay first, with a responsive side panel showing the latest recorded route sample
+  and independently recent runner HR at the current cursor.
+- Three jump buttons: slowest full kilometer, first recorded watch pause, longest
+  unconnected GPS interval outside known pauses. A split's time can include pauses
+  and elapsed recording gaps; they are observations, not inferred causes.
+- Connected track time is the sum of adjacent same-segment intervals divided by the
+  workout's elapsed duration. It is not a sensor completeness or motion percentage.
+  GPS snapshot values are withheld when a connection is unknown or the watch is
+  paused; runner HR is withheld after 30 seconds without a prior accepted sample.
+  A query failure clears the insight values rather than showing stale ones as current.
+- Two Grafana Business Text panels: data-driven field journal and human-care notebook.
+- Two Grafana Business Charts panels: split fingerprint (pace versus positive climb, partial split visibly distinct) and invented companion signal time series. The fictional burro pace, heart rate and **unitless** hydration index are mathematical demo inputs, not biological estimates or thresholds. They are gated on the database's synthetic flag, also shown at the cursor, and always blank for recorded workouts.
+- Real public-domain Colorado photography from NARA/USFWS and actual georeferenced USGS Topo rasters centered on Frederick and Vail are included with visible source credits. The lines over those real maps are invented and not a navigable course. The real local workout retains the existing OpenStreetMap basemap and recorded GPS coordinates.
+- Ten existing Grafana native analysis panels remain below the editorial panels.
+- Two fictional datasets: the original invented route and a separate signal-gap
+  variant. The latter has a recorded pause, an independent GPS discontinuity and a
+  missing HR interval. Neither is a measurement of Siva, Miles or a real location.
+
+## Run with the existing Grafana installation
+
+From the repository, with the existing supported Grafana/plugins. Tested front-end versions: Grafana 12.1.1, HTML Graphics 2.2.3, Business Text 6.2.0 and Business Charts 7.2.2. SQLite plugin 4.0.6 is the existing data source; use the pinned versions with Grafana 12.1.1 (newer Business Text/Charts releases may require Grafana 12.3+). If missing, install the two community panels through the Grafana plugin catalog or use the existing installer’s explicit `--install-plugins` flag with your server-admin approval. Do not upgrade the original environment automatically.
+
+```sh
+python3 scripts/make_demo.py --variant award-gap --db runtime/award.sqlite
+python3 scripts/build_dashboard.py --edition award
+python3 scripts/install_grafana.py --edition award --db "$(pwd)/runtime/award.sqlite" --url http://127.0.0.1:3030 --dry-run
+python3 scripts/install_grafana.py --edition award --db "$(pwd)/runtime/award.sqlite" --url http://127.0.0.1:3030
+```
+
+Use the server-visible absolute database path (container path where appropriate).
+The installer retains its checks and refuses conflicting source configuration; it
+creates a separate dashboard `burro-race-golden-grot` and datasource
+`burro-race-award-sqlite`. Do not overwrite the existing dashboard or DB.
+The award datasource can later use a separately imported supported workout,
+read-only and locally, using the existing importer instructions. Do not post private
+recordings or exported health data. On a second installation, use the edition's
+explicit `--overwrite` only if you intend to update that edition.
+
+## Portable offline preview
+
+```sh
+python3 scripts/make_award_preview.py
+```
+
+Open `runtime/golden-grot-preview.html` in a desktop browser. It uses the exact
+award panel HTML/CSS/JS and actual SQLite query results **from two generated
+fictional workouts**, without a server, account, or remote request. It is an
+interactive panel harness, not a hosted Grafana dashboard and not a substitute
+for validating the Grafana installation. It contains only fictional frames, source
+code, existing public project illustration and credited public-domain imagery. The Business Text and Business Charts panels, care notebook and native analysis panels remain available in the actual Grafana dashboard. See [asset provenance](../assets/award/README.md).
+
+## Verification
+
+```sh
+python3 -m unittest discover -s tests -v
+node tests/test_replay.cjs
+python3 scripts/build_dashboard.py --check
+python3 scripts/build_dashboard.py --edition award --check
+# Optional: requires a supported installed Playwright browser.
+python3 scripts/make_award_preview.py
+python3 tests/browser_award.py
+```
+
+The award tests cover source/dashboard isolation, all 19 query refs for both
+SQLite fixtures, synthetic companion suppression for recorded workouts, pause
+and GPS-gap selection, HR staleness, empty states, split ranking, and error
+invalidation. Browser test checks desktop/mobile sizing, real georeferenced map
+selection, actual controls, fixture switching, missing signals, no external
+requests and no JS errors. As a separate renderer verification, an isolated
+Grafana 12.1.1 browser received SQL-evaluated fictional frames through a test
+adapter; Business Text and Business Charts actually rendered and all 21 refs
+(including two additional native Geomap segment refs) were exercised. That
+fixture adapter is not the native SQLite plugin. In the cloud test environment the real Grafana 12.1.1 process
+started, but its SQLite plugin could not open the Unix socket under the sandbox.
+Full native Grafana + SQLite end-to-end verification must be completed in a
+supported environment before claiming that the new edition is live.
+
+The repository includes a separate native integration job: `bash scripts/test_native_award.sh`. It launches an isolated, loopback-only Grafana 12.1.1 Docker container using four pinned plugins; the original and award dashboards must each pass their actual API queries and remain separate. Only the two fictional fixtures are mounted. See its [current CI result](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml); a CI pass demonstrates reproducible installation, not continuous operation of a personal instance.
+
+## Contest submission gate
+
+- Confirm the entrant owns the dashboard and has the necessary rights, has not
+  already entered the Personal category this year, and satisfies the contest rules.
+- Verify that the award edition runs with the official Grafana plugins in the
+  maintained local instance; record the date and fresh actual Grafana screenshots
+  using *only* a generated fictional dataset. Public shareable screenshots are
+  accepted by the organizer, but they do not prove live/current maintenance by
+  themselves.
+- Review [award rules](https://grafana.com/legal/golden-grot-awards-rules-and-regulations/),
+  including the perpetual reuse license for submitted materials. No submission has
+  been made. [Portal](https://pretalx.com/grafanacon-2027/cfp) closes Jan 11, 2027
+  at 9:59 p.m. Mountain.

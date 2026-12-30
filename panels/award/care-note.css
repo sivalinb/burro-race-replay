@@ -1,0 +1,6 @@
+.care-note{font:13px/1.4 "Gill Sans","Trebuchet MS",Arial,sans-serif;background:#25271f;color:#eadfc4;border:1px solid #625743;border-top:3px solid #caa46d;padding:16px 18px}
+.care-note h2{font:500 25px/1.1 Georgia,serif;margin:5px 0 12px}.care-note h3{font:500 17px Georgia,serif;margin:14px 0 5px;color:#d9b982}
+.care-note p{margin:5px 0 8px;color:#d9cbb0}.care-note .care-kicker,.care-note .care-mode{font:700 10px/1.4 ui-monospace,"Courier New",monospace;letter-spacing:.8px;color:#caa46d}
+.care-note .care-boundary{border-left:3px solid #d38b58;padding-left:8px;color:#e2c499}
+.care-note dl{margin:12px 0 8px}.care-note dt{font:500 15px Georgia,serif;color:#d9b982;margin-top:6px}.care-note dd{margin:0;padding:3px 0 7px;border-bottom:1px solid #514c3a;color:#d9cbb0}
+.care-note .care-source,.care-note .care-source a{font-size:11px;color:#caa46d}.care-note a{text-decoration:underline}
