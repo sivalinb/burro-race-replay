@@ -23,7 +23,7 @@ SOURCE_TYPE = "frser-sqlite-datasource"
 PLUGIN_VERSIONS = {"gapit-htmlgraphics-panel": "2.2.3", SOURCE_TYPE: "4.0.6"}
 REQUIRED_TABLES = {"A": "race", "B": "route_points", "C": "splits", "D": "heart_rate"}
 NATIVE_REFS = {f"N{i}" for i in range(1, 11)}
-AWARD_REFS = {"G1", "G2", "G3", "G4", "G5"}
+AWARD_REFS = {"G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9"}
 from build_dashboard import AWARD_UID, AWARD_SOURCE_UID, AWARD_PLUGIN_VERSIONS
 
 
@@ -89,7 +89,7 @@ def dashboard_targets(dashboard, allow_segment_queries=False, source_uid=SOURCE_
         raise RuntimeError("The built dashboard must contain the edition's required race, native and award query references. Rebuild it before installing.")
     if len(set(refs)) != len(refs):
         raise RuntimeError("The built dashboard has duplicate query references. Rebuild it before installing.")
-    replay = [p for p in dashboard.get('panels', []) if p.get('type') == 'gapit-htmlgraphics-panel']
+    replay = [p for p in dashboard.get('panels', []) if p.get('type') == 'gapit-htmlgraphics-panel' and p.get('id') == 1]
     replay_refs = set(REQUIRED_TABLES) | ({"G5"} if dashboard.get("uid") == AWARD_UID else set())
     if len(replay) != 1 or {t.get('refId') for t in replay[0].get('targets', [])} != replay_refs:
         raise RuntimeError("The animated replay panel must retain A–D and, for the award edition, fictional companion query G5.")

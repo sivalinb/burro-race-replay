@@ -26,3 +26,10 @@ div:has(> .care-note),div:has(> .award-introduction){height:100%;min-height:0;di
 
  .care-note{background:transparent;border:0;border-top:1px solid #49515e;padding:20px 22px}
  .care-note .care-source{border-top:1px solid #353b45}
+
+.care-steps{display:grid;gap:6px;margin:8px 0 5px}.care-steps>div{display:grid;grid-template-columns:37px 1fr;gap:12px;align-items:center;border-bottom:1px solid #353b45;padding:6px 0}
+.care-steps b{display:grid;place-items:center;width:34px;height:34px;border:1px solid #858e9b;border-radius:50%;color:#ffb77f;font:600 15px "Avenir Next",Arial,sans-serif}
+.care-steps strong,.care-steps span{display:block}.care-steps strong{color:#f1f5f9;font:600 15px "Avenir Next",Arial,sans-serif}.care-steps span{font-size:12px;color:#bec6d0}
+.care-bars{display:grid;grid-template-columns:135px 1fr;gap:6px 10px;align-items:center;margin:3px 0 6px}.care-bars label{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#bec6d0;font-size:11px}
+.care-bars strong{font:600 21px "Avenir Next",Arial,sans-serif;color:#ffb77f}
+.care-bars progress{appearance:none;width:100%;height:12px;border:0;background:#282d35;border-radius:0}.care-bars progress::-webkit-progress-bar{background:#282d35}.care-bars progress::-webkit-progress-value{background:#ffb77f}.care-bars progress.repaired::-webkit-progress-value{background:#a3c9ee}

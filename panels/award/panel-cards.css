@@ -1,0 +1,30 @@
+/* Independent, transparent Grafana panels. All readouts use the same replay clock. */
+.replay-panel{box-sizing:border-box;height:100%;width:100%;color:#f1f5f9;background:transparent;padding:8px 12px;font:13px/1.35 "Helvetica Neue",Arial,sans-serif;overflow:auto}
+.replay-panel *{box-sizing:border-box}.replay-panel small,.replay-panel .award-metrics span{color:#bec6d0;font-size:11px}
+.replay-panel .eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:.7px;color:#b9c5d3}
+.replay-panel .award-section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid #353b45}
+.replay-panel .award-section-title strong{color:#ffb77f;font:600 16px "Avenir Next",Arial,sans-serif}
+.replay-panel .award-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+.replay-panel .award-metrics>div{border-bottom:1px solid #2d323a;padding:8px 0}
+.replay-panel .award-metrics strong,.replay-panel .companion-values strong{display:block;color:#f1f5f9;font:600 28px "Avenir Next",Arial,sans-serif;white-space:nowrap}
+.replay-panel .award-metrics small,.replay-panel .companion-values small{display:block}
+.replay-panel .companion-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:7px 0}
+.replay-panel .companion-values strong{color:#ffb77f;font-size:25px}
+.replay-panel #award-companion-note{display:block;color:#e9bd98;font-size:11px}
+.replay-panel .award-quality strong{display:block;color:#a3c9ee;font:600 26px/1.25 "Avenir Next",Arial,sans-serif;margin:4px 0}
+.replay-panel .award-quality-track{display:flex;height:10px;overflow:hidden;margin-top:8px;background:#2d323a}
+.replay-panel .award-quality-track span{display:block;background:#a3c9ee;flex-shrink:0}.replay-panel .award-quality-track .unconnected{background:#ffb77f}
+.replay-panel .award-disclaimer{margin:6px 0;color:#bec6d0;font-size:11px}
+.event-panel{padding:6px 12px}
+.event-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px}.event-top strong{font:600 18px/1 ui-monospace,monospace;color:#f1f5f9}
+.event-axis,.event-row{display:grid;grid-template-columns:minmax(130px,18%) minmax(0,1fr) minmax(230px,36%);gap:12px;align-items:center}
+.event-axis>div{display:flex;justify-content:space-between;font:10px ui-monospace,monospace;color:#bec6d0}
+.event-row{padding:5px 0;border-bottom:1px solid #2d323a}
+.event-row button{display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap;font:600 12px "Helvetica Neue",Arial,sans-serif;color:#dce7f4;background:transparent;border:0;padding:4px 0;cursor:pointer}
+.event-row button:hover{color:#ffb77f;text-decoration:underline}.event-row button:disabled{opacity:.45;cursor:default}
+.event-row button i{width:9px;height:9px;flex-shrink:0;display:inline-block;border-radius:50%}
+.legend-slow,.event-slow{background:#ffb77f}.legend-pause,.event-pause{background:#8dbce6}.legend-gap,.event-gap{background:repeating-linear-gradient(135deg,#df997b 0 4px,#87594c 4px 8px)}
+.event-track{position:relative;background:#282d35;height:11px;border-radius:2px;overflow:visible}
+.event-track:after{content:"";position:absolute;width:2px;background:#fff;top:-3px;bottom:-3px;left:var(--event-cursor,0%);z-index:2}
+.event-band{position:absolute;top:0;height:100%;min-width:2px;left:0;width:0}.event-band[hidden]{display:none}
+@media(max-width:620px){.event-axis,.event-row{grid-template-columns:105px minmax(0,1fr);gap:5px}.event-row small{grid-column:1/-1}.event-axis>span:last-child{display:none}.replay-panel .award-metrics strong{font-size:23px}}

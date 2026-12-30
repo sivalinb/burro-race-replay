@@ -1,8 +1,8 @@
-<section class="award-debrief" aria-label="Interactive replay findings">
-  <div class="debrief-head"><div><span class="eyebrow">WHAT DID THE REPLAY REVEAL?</span><strong>Three moments worth investigating.</strong></div><small>Choose a moment to jump to it. A slower split and missing data are observations, not causes.</small></div>
-  <div class="debrief-moments">
-    <div><button id="award-slow" type="button" disabled>01 · Slowest full kilometer <span aria-hidden="true">↗</span></button><small id="award-slow-note">No complete split yet</small></div>
-    <div><button id="award-pause" type="button" disabled>02 · Recorded watch pause <span aria-hidden="true">↗</span></button><small id="award-pause-note">No explicit pause recorded</small></div>
-    <div><button id="award-gap" type="button" disabled>03 · Unconnected GPS interval <span aria-hidden="true">↗</span></button><small id="award-gap-note">No separate interval recorded</small></div>
-  </div>
-</section>
+<section class="replay-panel event-panel" aria-label="Interactive race moment timeline">
+<div class="event-top"><small>Click a moment to explore. Missing data is unknown, not zero.</small><strong id="award-event-clock">0:00</strong></div>
+<div class="event-axis"><span></span><div><span>0:00</span><span id="award-event-half">—</span><span id="award-event-end">—</span></div><span></span></div>
+<div id="award-event-grid" class="event-grid">
+<div class="event-row"><button id="award-slow" disabled type="button"><i class="legend-slow"></i>Slowest km ↗</button><div class="event-track"><span id="award-band-slow" class="event-band event-slow" hidden></span></div><small id="award-slow-note">No complete split yet</small></div>
+<div class="event-row"><button id="award-pause" disabled type="button"><i class="legend-pause"></i>Watch pause ↗</button><div class="event-track"><span id="award-band-pause" class="event-band event-pause" hidden></span></div><small id="award-pause-note">No explicit pause recorded</small></div>
+<div class="event-row"><button id="award-gap" disabled type="button"><i class="legend-gap"></i>GPS gap ↗</button><div class="event-track"><span id="award-band-gap" class="event-band event-gap" hidden></span></div><small id="award-gap-note">No separate interval recorded</small></div>
+</div></section>

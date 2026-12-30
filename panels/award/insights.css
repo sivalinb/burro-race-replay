@@ -120,3 +120,9 @@
 .award .debrief-moments button:disabled{opacity:.55;cursor:default}
 .award .debrief-moments small{display:block;color:#bec6d0;font-size:11px;line-height:1.4;margin-top:5px}
 @container(max-width:780px){.award .debrief-moments{grid-template-columns:1fr;gap:5px}.award .debrief-moments>div{border:0;padding:0}.award .debrief-head{display:block}.award .debrief-head small{max-width:100%;text-align:left}}
+
+.award-controller[hidden]{display:none!important}
+.award .br-head{min-height:54px;padding:4px 8px 10px}.award .br-head h1{font-size:26px;margin:3px 0 1px;letter-spacing:-.4px}
+.award .br-head .eyebrow{font-size:9px}.award .br-head p{font-size:11px}.award .photo-credit{font-size:8px}
+.br.award{padding:8px 10px}.award .trail-note{padding:5px 8px;gap:8px}.award .trail-note strong{font-size:15px;margin:2px 0}.award .trail-note small{font-size:10px}.award .course svg{max-height:460px}.award .br-footer{margin-top:6px}
+@container(max-width:780px){.award .br-head{min-height:54px}.award .br-head h1{font-size:24px}.award .course svg{min-height:225px}}

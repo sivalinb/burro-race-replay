@@ -59,7 +59,7 @@ def get(path):
 orig=get('/api/dashboards/uid/burro-race-replay')['dashboard']
 award=get('/api/dashboards/uid/burro-race-golden-grot')['dashboard']
 assert len(orig['panels'])==11
-assert len(award['panels'])==15
+assert len(award['panels'])==19
 for uid,path in [('burro-race-sqlite','original'),('burro-race-award-sqlite','award')]:
     ds=get('/api/datasources/uid/'+uid)
     assert ds['type']=='frser-sqlite-datasource' and ds['jsonData']['path']==f'/var/lib/burro/{path}.sqlite'

@@ -72,18 +72,18 @@ python3 scripts/make_award_preview.py
 python3 tests/browser_award.py
 ```
 
-The award tests cover source/dashboard isolation, all 19 query refs for both
+The award tests cover source/dashboard isolation, all 23 query refs for both
 SQLite fixtures, synthetic companion suppression for recorded workouts, pause
 and GPS-gap selection, HR staleness, empty states, split ranking, and error
 invalidation. Browser test checks desktop/mobile sizing, real georeferenced map
 selection, actual controls, fixture switching, missing signals, no external
 requests and no JS errors. As a separate renderer verification, an isolated
 Grafana 12.1.1 browser received SQL-evaluated fictional frames through a test
-adapter; Business Text and Business Charts actually rendered and all 21 refs
-(including two additional native Geomap segment refs) were exercised. That
+adapter; Business Text and Business Charts actually rendered and all 25 refs
+(including two additional native Geomap segment refs) were exercised in the 19-panel split-layout preview, including the synchronized race-moment buttons, separate cursor and quality panels. That
 fixture adapter is not the native SQLite plugin. In the cloud test environment the real Grafana 12.1.1 process
 started, but its SQLite plugin could not open the Unix socket under the sandbox.
-Native Grafana + SQLite end-to-end verification subsequently passed on December 30, 2026 on macOS with Colima and Grafana 12.1.1. All four pinned catalog plugins loaded; the original and award installers queried the native SQLite source, saved isolated 11- and 15-panel dashboards, and the actual award dashboard rendered in the browser. The slowest-split jump paused at Km 5; the GPS-gap jump withheld all GPS and fictional companion values while independently fresh runner HR remained available. Both Business Text and Business Charts panels rendered. All 17 Python and 14 JavaScript tests passed, including non-overlapping panel layouts and equal-height care/companion panels. The native browser test confirmed the introduction fits at laptop and desktop widths, and the care card fills its 528 px content panel exactly. The repository screenshots are current actual Grafana captures, not the earlier test adapter. The running instance uses only two generated fictional workout databases and listens on localhost.
+Prior 15-panel edition: native Grafana + SQLite end-to-end verification passed on December 30, 2026 on macOS with Colima and Grafana 12.1.1. All four pinned catalog plugins loaded; the original and award installers queried the native SQLite source, saved isolated 11- and 15-panel dashboards, and the actual award dashboard rendered in the browser. The slowest-split jump paused at Km 5; the GPS-gap jump withheld all GPS and fictional companion values while independently fresh runner HR remained available. Both Business Text and Business Charts panels rendered. All 17 Python and 14 JavaScript tests passed, including non-overlapping panel layouts and equal-height care/companion panels. The native browser test confirmed the introduction fits at laptop and desktop widths, and the care card fills its 528 px content panel exactly. The revised 19-panel edition also passed native verification on December 30: the installer accepted all 23 main query refs and the actual Grafana browser verified synchronized slowest-split, GPS-gap and watch-pause jumps, missing companion and GPS data, available independent runner HR, and visible timeline bands. The introduction fit at 1280px laptop width (337px content and scroll heights); the care card fit at desktop width (528px). There were no page errors. The repository screenshots now show the native 19-panel dashboard. The running instance uses only two generated fictional workout databases and listens on localhost.
 
 The repository includes a separate native integration job: `bash scripts/test_native_award.sh`. It launches an isolated, loopback-only Grafana 12.1.1 Docker container using four pinned plugins; the original and award dashboards must each pass their actual API queries and remain separate. Only the two fictional fixtures are mounted. See its [current CI result](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml); a CI pass demonstrates reproducible installation, not continuous operation of a personal instance.
 
@@ -91,7 +91,7 @@ The repository includes a separate native integration job: `bash scripts/test_na
 
 - Confirm the entrant owns the dashboard and has the necessary rights, has not
   already entered the Personal category this year, and satisfies the contest rules.
-- The edition was verified in the local Grafana instance with official pinned plugins on December 30, 2026. Capture fresh actual Grafana screenshots using *only* a generated fictional dataset, and confirm the instance remains maintained. Public shareable screenshots are
+- The split-panel edition was verified in the local Grafana instance with official pinned plugins on December 30, 2026 and fresh actual Grafana screenshots were captured. Refresh screenshots if the dashboard changes using *only* a generated fictional dataset, and confirm the instance remains maintained. Public shareable screenshots are
   accepted by the organizer, but they do not prove live/current maintenance by
   themselves.
 - Review [award rules](https://grafana.com/legal/golden-grot-awards-rules-and-regulations/),

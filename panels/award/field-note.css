@@ -37,3 +37,10 @@ div:has(> .care-note),div:has(> .award-introduction){height:100%;min-height:0;di
 .public-run-evidence small{font:11px/1.3 "Helvetica Neue",Arial,sans-serif;color:#bec6d0}
 .public-run-evidence .field-mode{margin-top:2px}
 @media(max-width:800px){.public-run-evidence{max-width:100%}.public-run-evidence .real-run-values strong{font-size:19px}.public-run-evidence .real-run-values{gap:8px}}
+
+.public-run-evidence .real-run-values{display:grid;grid-template-columns:repeat(3,minmax(80px,1fr));gap:10px;max-width:560px}
+.real-run-values>span{display:block;border-right:1px solid #353b45;padding-right:10px}.real-run-values>span:last-child{border:0}
+.public-run-evidence .real-run-values strong{display:block;font-size:27px;line-height:1.08}
+.public-run-evidence .real-run-values small{display:block;font:700 9px ui-monospace,monospace;margin-top:4px;color:#bec6d0}
+.public-run-evidence small a{color:#ffb77f;text-decoration:underline}
+@media(max-width:850px){.public-run-evidence .real-run-values strong{font-size:21px}.award-introduction .field-copy{max-width:100%}}

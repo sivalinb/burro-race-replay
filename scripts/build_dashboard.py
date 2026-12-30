@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,15 +176,15 @@ def editorial_panels():
             'afterRender':'','helpers':'','externalScripts':[],'externalStyles':[],'contentPartials':[],
             'defaultContent':'No workout has been loaded.','wrap':True}}
     chart = {'id': 202, 'type':'volkovlabs-echarts-panel','pluginVersion':AWARD_PLUGIN_VERSIONS['volkovlabs-echarts-panel'],
-        'title':'Field journal · split fingerprint','transparent':True,'gridPos':{'x':0,'y':36,'w':24,'h':9},
+        'title':'Field journal · split fingerprint','transparent':True,'gridPos':{'x':0,'y':37,'w':24,'h':9},
         'datasource':dict(SOURCE),'targets':[query('G2',chart_sql)],'fieldConfig':{'defaults':{},'overrides':[]},
         'options':{'getOption':(root/'split-fingerprint.js').read_text(),'renderer':'svg','editorMode':'code',
             'editor':{'format':'none'},'themeEditor':{'name':'default','config':'{}'},'map':'none',
             'visualEditor':{'dataset':[],'series':[],'code':''},'baidu':{'key':'','callback':'bmapReady'},
             'gaode':{'key':'','plugin':'AMap.Scale,AMap.ToolBar'},'google':{'key':'','callback':'gmapReady'}}}
-    companion = {**chart, 'id':203,'title':'Field journal · fictional companion signals','gridPos':{'x':12,'y':45,'w':12,'h':15},
+    companion = {**chart, 'id':203,'title':'Field journal · fictional companion signals','gridPos':{'x':12,'y':46,'w':12,'h':15},
         'targets':[query('G3',companion_sql)],'options':{**chart['options'],'getOption':(root/'companion.js').read_text()}}
-    care = {**note,'id':204,'title':'Care notebook · before, during, after','gridPos':{'x':0,'y':45,'w':12,'h':15},
+    care = {**note,'id':204,'title':'Care notebook · before, during, after','gridPos':{'x':0,'y':46,'w':12,'h':15},
         'targets':[query('G4',care_sql)],'options':{**note['options'],'content':care_html,'styles':(root/'care-note.css').read_text()}}
     return note, chart, care, companion
 
@@ -209,27 +210,40 @@ def build(edition="original"):
             'icon': 'external link', 'tooltip': 'Source code, reproducible demo and project story',
             'targetBlank': True, 'includeVars': False, 'keepTime': False, 'asDropdown': False, 'tags': []
         }]
-        replay['title'] = 'Siva & Miles | Explore the recorded journey'
-        replay['gridPos'].update(y=10, h=26)
+        replay['title'] = 'Course replay · map and playback'
+        replay['gridPos'].update(x=0,y=16,w=15,h=21)
         replay['targets'].append(query('G5',companion_query()))
         options = replay['options']
-        options['html'] = options['html'].replace('class="br waiting"', 'class="br waiting award"').replace('FOLLOW THE FOOTSTEPS', 'FOUR HOOVES · TWO FEET · ONE JOURNEY').replace('<section class="course"', (extras / 'debrief.html').read_text() + '<div class="award-layout"><section class="course"').replace('</section>\n  <footer', '</section>' + (extras / 'insights.html').read_text() + '</div>\n  <footer')
+        fragments = ['debrief.html', 'insights.html', 'companion-cursor.html', 'quality.html']
+        hidden = '<div class="award-controller" hidden>' + ''.join((extras / frag).read_text() for frag in fragments) + '</div>'
+        options['html'] = options['html'].replace('class="br waiting"', 'class="br waiting award"').replace('FOLLOW THE FOOTSTEPS', 'FOUR HOOVES · TWO FEET · ONE JOURNEY').replace('</section>\n  <footer', '</section>' + hidden + '\n  <footer')
         options['css'] += '\n' + (extras / 'insights.css').read_text().replace('__COLORADO_PHOTO__',award_asset('colorado-arapaho-refuge-2019.jpg'))
-        options['html'] = options['html'].replace('</section><aside class="award-insights"', '<div class="trail-note"><div><span>THE TEAM RULE</span><strong>Finish as one.</strong><small>One runner, one burro (donkey), no riding.</small></div><div><span>CARE BEFORE PACE</span><strong>Observe the teammate.</strong><small>Handler and veterinary judgment stay with people. <a href="https://www.packburroracing.org/programs/rules" target="_blank" rel="noopener">WPBA recommendations</a>.</small></div></div></section><aside class="award-insights"',1)
+        options['html'] = options['html'].replace('</section><div class="award-controller"', '<div class="trail-note"><div><span>THE TEAM RULE</span><strong>Finish as one.</strong><small>One runner, one burro (donkey), no riding.</small></div><div><span>CARE BEFORE PACE</span><strong>Observe the teammate.</strong><small>Handler and veterinary judgment stay with people. <a href="https://www.packburroracing.org/programs/rules" target="_blank" rel="noopener">WPBA recommendations</a>.</small></div></div></section><div class="award-controller"',1)
         options['html'] = options['html'].replace('</span></header>', '</span><span class="photo-credit">Arapaho National Wildlife Refuge, CO · Tom Koerner / USFWS · context photo</span></header>',1)
         properties=json.loads(options['codeData'])
         properties['topomaps']=topomaps()
+        properties['replayChannel']='burro-grot:award-v1'
         options['codeData']=json.dumps(properties)
         options['onInit'] = (extras / 'insights.js').read_text() + '\n' + options['onInit']
         for p in dashboard['panels'][:-1]:
-            p['gridPos']['y'] += 60
+            p['gridPos']['y'] += 61
             # Native panels retain Grafana's real layout; darker ink reads on the light theme.
             colors = {'#BFE1C1':'#A3C9EE','#FFC77C':'#E9BD98','#F299A5':'#FFB77F','#B3A2FF':'#B8A9C4'}
             color = p.get('fieldConfig',{}).get('defaults',{}).get('color',{})
             if color.get('fixedColor') in colors:
                 color['fixedColor'] = colors[color['fixedColor']]
         note, chart, care, companion = editorial_panels()
-        dashboard['panels'] = [note, replay, chart, care, companion] + dashboard['panels'][:-1]
+        sync_panels = []
+        for pid, ref, title, frag, grid in [
+                (205,'G6','Race moments · interactive timeline','debrief.html',{'x':0,'y':10,'w':24,'h':6}),
+                (206,'G7','At the replay cursor · runner signals','insights.html',{'x':15,'y':16,'w':9,'h':8}),
+                (207,'G8','Companion at cursor · imaginary signals','companion-cursor.html',{'x':15,'y':24,'w':9,'h':6}),
+                (208,'G9','Signal quality · connected track time','quality.html',{'x':15,'y':30,'w':9,'h':7})]:
+            part = deepcopy(replay)
+            part.update(id=pid,title=title,gridPos=grid,targets=[query(ref,'SELECT synthetic FROM race')])
+            part['options'].update(html=(extras/frag).read_text(),css=(extras/'panel-cards.css').read_text(),onInit=(extras/'panel-sync.js').read_text(),onRender='if (htmlNode.__awardSyncRequest) htmlNode.__awardSyncRequest();',codeData=json.dumps({'replayChannel':'burro-grot:award-v1'}))
+            sync_panels.append(part)
+        dashboard['panels'] = [note, replay, *sync_panels, chart, care, companion] + dashboard['panels'][:-1]
         for p in dashboard['panels']:
             p['datasource']['uid'] = AWARD_SOURCE_UID
             for t in p['targets']:
