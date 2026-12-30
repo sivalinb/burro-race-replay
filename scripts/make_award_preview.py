@@ -62,7 +62,7 @@ document.getElementById('scenario').addEventListener('change',e=>{htmlGraphics.d
 </script></body></html>"""
     # A single substitution pass avoids replacement tokens inside inlined assets.
     replacements={'__FRAMES__': safe_json(scenarios), '__PROPS__': safe_json(json.loads(options['codeData'])),
-                  '__HTML__': safe_json(options['html'].replace('class="award-controller" hidden','class="award-controller"')), '__CSS__': safe_json(options['css']+'\n'+(Path(__file__).resolve().parents[1]/'panels/award/panel-cards.css').read_text()),
+                  '__HTML__': safe_json(options['html'].replace('class="award-controller" hidden','class="award-controller"')), '__CSS__': safe_json(options['css']+'\n'+(Path(__file__).resolve().parents[1]/'panels/award/panel-cards.css').read_text()+'\n'+(Path(__file__).resolve().parents[1]/'panels/award/stat-cards.css').read_text()),
                   '__CODE__': options['onInit'].replace('</script', '<\\/script')}
     import re
     return re.sub('|'.join(replacements), lambda m: replacements[m.group()], shell)

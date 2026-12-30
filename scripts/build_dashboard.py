@@ -171,7 +171,7 @@ def editorial_panels():
     note = {'id': 201, 'type': 'marcusolsson-dynamictext-panel', 'pluginVersion': AWARD_PLUGIN_VERSIONS['marcusolsson-dynamictext-panel'],
         'title': 'Meet the team · introduction', 'transparent': True, 'gridPos': {'x':0,'y':0,'w':24,'h':10},
         'datasource': dict(SOURCE), 'targets': [query('G1', text_sql)], 'fieldConfig': {'defaults':{},'overrides':[]},
-        'options': {'content': public_run_intro(root), 'styles': (root/'field-note.css').read_text().replace('__ARCHIVE_PHOTO__',award_asset('colorado-front-range-1873.jpg')),
+        'options': {'content': public_run_intro(root), 'styles': (root/'field-note.css').read_text().replace('__ARCHIVE_PHOTO__',award_asset('colorado-front-range-1873.jpg'))+'\n'+(root/'stat-cards.css').read_text(),
             'renderMode':'everyRow', 'editor':{'format':'none','language':'html'}, 'editors':[],
             'afterRender':'','helpers':'','externalScripts':[],'externalStyles':[],'contentPartials':[],
             'defaultContent':'No workout has been loaded.','wrap':True}}
@@ -241,7 +241,7 @@ def build(edition="original"):
                 (208,'G9','Signal quality · connected track time','quality.html',{'x':15,'y':30,'w':9,'h':7})]:
             part = deepcopy(replay)
             part.update(id=pid,title=title,gridPos=grid,targets=[query(ref,'SELECT synthetic FROM race')])
-            part['options'].update(html=(extras/frag).read_text(),css=(extras/'panel-cards.css').read_text(),onInit=(extras/'panel-sync.js').read_text(),onRender='if (htmlNode.__awardSyncRequest) htmlNode.__awardSyncRequest();',codeData=json.dumps({'replayChannel':'burro-grot:award-v1'}))
+            part['options'].update(html=(extras/frag).read_text(),css=(extras/'panel-cards.css').read_text()+'\n'+(extras/'stat-cards.css').read_text(),onInit=(extras/'panel-sync.js').read_text(),onRender='if (htmlNode.__awardSyncRequest) htmlNode.__awardSyncRequest();',codeData=json.dumps({'replayChannel':'burro-grot:award-v1'}))
             sync_panels.append(part)
         dashboard['panels'] = [note, replay, *sync_panels, chart, care, companion] + dashboard['panels'][:-1]
         for p in dashboard['panels']:

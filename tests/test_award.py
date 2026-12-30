@@ -33,6 +33,11 @@ class AwardTests(unittest.TestCase):
         self.assertIn('10:16', intro)
         self.assertIn('DISPLAYED REPLAY: {{data_origin}}', intro)
         self.assertNotIn('__REAL_', intro)
+        self.assertEqual(intro.count('class="trail-stat '),3)
+        self.assertEqual(panels[206]['options']['html'].count('class="trail-stat '),4)
+        self.assertEqual(panels[207]['options']['html'].count('class="trail-stat '),3)
+        for kind in ['distance','time','pace','heart','elevation','water','quality']:
+            self.assertIn('.stat-'+kind+'{--ink:', panels[206]['options']['css'])
         source = (Path(__file__).resolve().parents[1] / 'community-rehearsal/docs/PROJECT_OVERVIEW.md').read_text()
         self.assertIn('9.77 km in 1h 40m 18s', source)
         html = award['panels'][1]['options']['html']
