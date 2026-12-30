@@ -2,7 +2,7 @@
 
 *Four hooves. Two feet. One team.*
 
-Pack burro racing is Colorado's summer heritage sport. My Apple Watch can tell me how far I ran and how my heart rate changed, but it cannot tell me how Miles, my burro teammate, is doing. That is why I built a Grafana field journal: to relive the course, understand the moments that changed our pace, and remember what the data cannot tell us.
+I’m Siva, and Miles is my burro (donkey). Together, we race on foot in a Colorado tradition rooted in mining-town history. I built this journal to share our journey, help others discover the sport, and celebrate the partnership that makes it special. My watch tracks my run, but the finish line belongs to both of us.
 
 ![Dark Colorado field journal in Grafana, with real USGS topography and an invented race](docs/images/award-replay.jpg)
 
