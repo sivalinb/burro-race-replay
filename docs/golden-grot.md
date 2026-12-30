@@ -80,8 +80,7 @@ adapter; Business Text and Business Charts actually rendered and all 21 refs
 (including two additional native Geomap segment refs) were exercised. That
 fixture adapter is not the native SQLite plugin. In the cloud test environment the real Grafana 12.1.1 process
 started, but its SQLite plugin could not open the Unix socket under the sandbox.
-Full native Grafana + SQLite end-to-end verification must be completed in a
-supported environment before claiming that the new edition is live.
+Native Grafana + SQLite end-to-end verification subsequently passed on December 30, 2026 on macOS with Colima and Grafana 12.1.1. All four pinned catalog plugins loaded; the original and award installers queried the native SQLite source, saved isolated 11- and 15-panel dashboards, and the actual award dashboard rendered in the browser. The slowest-split jump paused at Km 5; the GPS-gap jump withheld all GPS and fictional companion values while independently fresh runner HR remained available. Both Business Text and Business Charts panels rendered. All 17 Python and 14 JavaScript tests passed on that same checkout. The running instance uses only two generated fictional workout databases and listens on localhost.
 
 The repository includes a separate native integration job: `bash scripts/test_native_award.sh`. It launches an isolated, loopback-only Grafana 12.1.1 Docker container using four pinned plugins; the original and award dashboards must each pass their actual API queries and remain separate. Only the two fictional fixtures are mounted. See its [current CI result](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml); a CI pass demonstrates reproducible installation, not continuous operation of a personal instance.
 
@@ -89,9 +88,7 @@ The repository includes a separate native integration job: `bash scripts/test_na
 
 - Confirm the entrant owns the dashboard and has the necessary rights, has not
   already entered the Personal category this year, and satisfies the contest rules.
-- Verify that the award edition runs with the official Grafana plugins in the
-  maintained local instance; record the date and fresh actual Grafana screenshots
-  using *only* a generated fictional dataset. Public shareable screenshots are
+- The edition was verified in the local Grafana instance with official pinned plugins on December 30, 2026. Capture fresh actual Grafana screenshots using *only* a generated fictional dataset, and confirm the instance remains maintained. Public shareable screenshots are
   accepted by the organizer, but they do not prove live/current maintenance by
   themselves.
 - Review [award rules](https://grafana.com/legal/golden-grot-awards-rules-and-regulations/),

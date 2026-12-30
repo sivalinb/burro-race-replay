@@ -64,6 +64,4 @@ record until the evidence is present. Its staged software evaluation of
 
 See [setup, tests, and status](golden-grot.md) for reproducible steps. The images
 on the repository page are genuine Grafana renders using SQL-evaluated fictional
-frames through a test adapter. Native integration needs an end-to-end pass with
-the official SQLite plugin, and continuous maintenance of the actual dashboard
-must be established separately. No real race or animal-care outcomes are claimed.
+frames through a test adapter. Native integration passed on December 30, 2026 with the pinned SQLite plugin in the locally running Grafana 12.1.1 container, including all saved dashboard queries and browser interaction with the slowest-split and GPS-gap controls. Continuous maintenance beyond this verification remains a separate requirement. No real race or animal-care outcomes are claimed.
