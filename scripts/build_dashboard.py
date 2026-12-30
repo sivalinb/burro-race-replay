@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = {'type': 'frser-sqlite-datasource', 'uid': 'burro-race-sqlite'}
+AWARD_UID = 'burro-race-golden-grot'
+AWARD_SOURCE_UID = 'burro-race-award-sqlite'
+AWARD_PLUGIN_VERSIONS = {'marcusolsson-dynamictext-panel': '6.2.0', 'volkovlabs-echarts-panel': '7.2.2'}
 
 
 def query(ref, sql, timeseries=False, time_column=False):
@@ -120,7 +123,62 @@ FROM route_points p CROSS JOIN race r ORDER BY p.seq'''
     return panels
 
 
-def build():
+def award_asset(name):
+    """Embed only the small checked-in public-domain context assets."""
+    return 'data:image/jpeg;base64,' + base64.b64encode((ROOT / 'assets/award' / name).read_bytes()).decode()
+
+
+def topomaps():
+    result = []
+    for locality in ('vail','frederick'):
+        metadata = json.loads((ROOT / 'assets/award' / ('usgs-'+locality+'.json')).read_text())
+        result.append({'locality': locality.title(), 'bounds': metadata['bounds'], 'image': award_asset('usgs-'+locality+'.jpg')})
+    return result
+
+
+def companion_query():
+    return """SELECT p.elapsed_s,
+    CASE WHEN p.pace_s_km IS NULL OR p.elapsed_s BETWEEN 3220 AND 3400 THEN NULL
+         ELSE ROUND(p.pace_s_km/60.0 * (1 + ((p.seq % 9)-4)/100.0),2) END AS fictional_pace_min_km,
+    CASE WHEN p.elapsed_s BETWEEN 3220 AND 3400 THEN NULL
+         ELSE ROUND(60 + (10 - ABS((p.seq % 40)-20)/2.0) + p.elapsed_s * 9/r.elapsed_s,1) END AS fictional_hr_bpm,
+    CASE WHEN p.elapsed_s BETWEEN 3220 AND 3400 THEN NULL
+         ELSE ROUND(88 - 22 * p.elapsed_s/r.elapsed_s + (p.seq % 11)/10.0,1) END AS fictional_hydration_index
+    FROM route_points p CROSS JOIN race r WHERE r.synthetic=1 ORDER BY p.seq"""
+
+def editorial_panels():
+    """Purposeful community plugins, separate from the existing native panels."""
+    root = ROOT / 'panels/award'
+    text_sql = """SELECT CASE WHEN synthetic=1 THEN 'FICTIONAL PREVIEW' ELSE 'RECORDED LOCALLY' END AS data_origin,
+    point_count AS route_samples, (SELECT COUNT(*) FROM splits) AS split_count FROM race"""
+    chart_sql = "SELECT km, elevation_gain_m, pace_s_km, avg_hr_bpm, is_partial, distance_m FROM splits ORDER BY km"
+    # Deterministic illustrative values are generated only for fictional workouts; there are no animal-sensor readings.
+    companion_sql = companion_query()
+    care_sql = "SELECT CASE WHEN synthetic=1 THEN 'FICTIONAL REHEARSAL CONTEXT · NOT A CARE RECORD' ELSE 'RECORDED RUN · NO BURRO SENSOR OR CARE RECORD COLLECTED' END AS care_mode FROM race"
+    evidence=json.loads((ROOT/'community-rehearsal/evidence/evaluation.json').read_text())
+    care_html=(root/'care-note.html').read_text().replace('__BEFORE__',str(evidence['before']['false_closures'])).replace('__AFTER__',str(evidence['after']['false_closures'])).replace('__CASES__',str(evidence['before']['cases']))
+    note = {'id': 201, 'type': 'marcusolsson-dynamictext-panel', 'pluginVersion': AWARD_PLUGIN_VERSIONS['marcusolsson-dynamictext-panel'],
+        'title': 'Field journal · context', 'transparent': True, 'gridPos': {'x':0,'y':0,'w':24,'h':5},
+        'datasource': dict(SOURCE), 'targets': [query('G1', text_sql)], 'fieldConfig': {'defaults':{},'overrides':[]},
+        'options': {'content': (root/'field-note.html').read_text(), 'styles': (root/'field-note.css').read_text().replace('__ARCHIVE_PHOTO__',award_asset('colorado-front-range-1873.jpg')),
+            'renderMode':'everyRow', 'editor':{'format':'none','language':'html'}, 'editors':[],
+            'afterRender':'','helpers':'','externalScripts':[],'externalStyles':[],'contentPartials':[],
+            'defaultContent':'No workout has been loaded.','wrap':True}}
+    chart = {'id': 202, 'type':'volkovlabs-echarts-panel','pluginVersion':AWARD_PLUGIN_VERSIONS['volkovlabs-echarts-panel'],
+        'title':'Field journal · split fingerprint','transparent':True,'gridPos':{'x':0,'y':30,'w':24,'h':11},
+        'datasource':dict(SOURCE),'targets':[query('G2',chart_sql)],'fieldConfig':{'defaults':{},'overrides':[]},
+        'options':{'getOption':(root/'split-fingerprint.js').read_text(),'renderer':'svg','editorMode':'code',
+            'editor':{'format':'none'},'themeEditor':{'name':'default','config':'{}'},'map':'none',
+            'visualEditor':{'dataset':[],'series':[],'code':''},'baidu':{'key':'','callback':'bmapReady'},
+            'gaode':{'key':'','plugin':'AMap.Scale,AMap.ToolBar'},'google':{'key':'','callback':'gmapReady'}}}
+    companion = {**chart, 'id':203,'title':'Field journal · fictional companion signals','gridPos':{'x':10,'y':41,'w':14,'h':15},
+        'targets':[query('G3',companion_sql)],'options':{**chart['options'],'getOption':(root/'companion.js').read_text()}}
+    care = {**note,'id':204,'title':'Field journal · burro care notebook','gridPos':{'x':0,'y':41,'w':10,'h':15},
+        'targets':[query('G4',care_sql)],'options':{**note['options'],'content':care_html,'styles':(root/'care-note.css').read_text()}}
+    return note, chart, care, companion
+
+
+def build(edition="original"):
     panel = ROOT / 'panels/race'
     dashboard = json.loads((panel / 'dashboard.template.json').read_text())
     options = dashboard['panels'][0]['options']
@@ -129,6 +187,37 @@ def build():
     options['onInit'] = (panel / 'on-init.js').read_text()
     options['codeData'] = json.dumps({'tileUrl': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'sprite': 'data:image/png;base64,' + base64.b64encode((ROOT / 'assets/runner-and-miles.png').read_bytes()).decode()})
     dashboard['panels'] = native_panels() + dashboard['panels']
+    if edition == 'award':
+        extras = ROOT / 'panels/award'
+        replay = dashboard['panels'][-1]
+        dashboard.update(uid=AWARD_UID, title='Siva & Miles | Four Hooves, Two Feet', description='Golden Grot edition: a replay-first personal race journal with cursor-aligned insight and explicit signal quality.')
+        dashboard['tags'].append('golden-grot')
+        dashboard['style'] = 'dark'
+        replay['title'] = 'Siva & Miles | Explore the recorded journey'
+        replay['gridPos'].update(y=5, h=25)
+        replay['targets'].append(query('G5',companion_query()))
+        options = replay['options']
+        options['html'] = options['html'].replace('class="br waiting"', 'class="br waiting award"').replace('FOLLOW THE FOOTSTEPS', 'FOUR HOOVES · TWO FEET · ONE JOURNEY').replace('<section class="course"', '<div class="award-layout"><section class="course"').replace('</section>\n  <footer', '</section>' + (extras / 'insights.html').read_text() + '</div>\n  <footer')
+        options['css'] += '\n' + (extras / 'insights.css').read_text().replace('__COLORADO_PHOTO__',award_asset('colorado-arapaho-refuge-2019.jpg'))
+        options['html'] = options['html'].replace('</section>', '<div class="trail-note"><div><span>THE TEAM RULE</span><strong>Finish as one.</strong><small>One runner, one burro, no riding.</small></div><div><span>CARE BEFORE PACE</span><strong>Observe the teammate.</strong><small>Handler and veterinary judgment stay with people. <a href="https://www.packburroracing.org/programs/rules" target="_blank" rel="noopener">WPBA recommendations</a>.</small></div></div></section>',1)
+        options['html'] = options['html'].replace('</span></header>', '</span><span class="photo-credit">Arapaho National Wildlife Refuge, CO · Tom Koerner / USFWS · context photo</span></header>',1)
+        properties=json.loads(options['codeData'])
+        properties['topomaps']=topomaps()
+        options['codeData']=json.dumps(properties)
+        options['onInit'] = (extras / 'insights.js').read_text() + '\n' + options['onInit']
+        for p in dashboard['panels'][:-1]:
+            p['gridPos']['y'] += 56
+            # Native panels retain Grafana's real layout; darker ink reads on the light theme.
+            colors = {'#BFE1C1':'#B7CA96','#FFC77C':'#D9B982','#F299A5':'#D38B58','#B3A2FF':'#B8A9C4'}
+            color = p.get('fieldConfig',{}).get('defaults',{}).get('color',{})
+            if color.get('fixedColor') in colors:
+                color['fixedColor'] = colors[color['fixedColor']]
+        note, chart, care, companion = editorial_panels()
+        dashboard['panels'] = [note, replay, chart, care, companion] + dashboard['panels'][:-1]
+        for p in dashboard['panels']:
+            p['datasource']['uid'] = AWARD_SOURCE_UID
+            for t in p['targets']:
+                t['datasource']['uid'] = AWARD_SOURCE_UID
     dashboard['graphTooltip'] = 1
     dashboard['timepicker']['hidden'] = False
     return json.dumps(dashboard, ensure_ascii=False, indent=2) + '\n'
@@ -136,10 +225,11 @@ def build():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--edition', choices=['original', 'award'], default='original')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    out = ROOT / 'dashboards/burro-race-replay.json'
-    expected = build()
+    out = ROOT / 'dashboards' / ((AWARD_UID if args.edition == 'award' else 'burro-race-replay') + '.json')
+    expected = build(args.edition)
     if args.check:
         if not out.exists() or out.read_text() != expected:
             raise SystemExit('Dashboard export is outdated. Run python3 scripts/build_dashboard.py')

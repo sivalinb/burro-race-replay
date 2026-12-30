@@ -7,11 +7,11 @@ from pathlib import Path
 from import_workout import ImportError, assemble_race, haversine, timestamp, write_database
 
 
-def demo_data():
+def demo_data(variant="classic"):
     start = timestamp('2026-01-01T16:00:00Z')
     sample_count, interval, pause_length, pause_index = 600, 8, 120, 270
-    # An invented loop anchored at an arbitrary coordinate, not a real race course.
-    origin_lat, origin_lon = 39.65, -106.30
+    # An invented loop near a public Colorado locality, not a real race course.
+    origin_lat, origin_lon = (40.10, -104.96) if variant == "award-gap" else (39.65, -106.30)
     coordinates = []
     for i in range(sample_count + 1):
         phase = 2 * math.pi * i / sample_count
@@ -38,18 +38,24 @@ def demo_data():
     pauses = [(start+pause_index*interval, start+pause_index*interval+pause_length)]
     warnings = ['FICTIONAL PREVIEW: invented coordinates, timing, elevation, heart rate and calories; this is not the user’s recorded race.',
                 'A fictional two-minute pause demonstrates elapsed-time replay and a route discontinuity.']
-    return assemble_race('Burro Dash · fictional 10K preview', 'HKWorkoutActivityTypeRunning', start, end,
+    if variant == 'award-gap':
+        # Omit a separate 2-minute GPS span and a 1-minute HR span, neither of which is a watch pause.
+        raw = [p for i,p in enumerate(raw) if not 390 <= i <= 405]
+        hr = [p for p in hr if not 3360 <= p['elapsed_s'] < 3440]
+        warnings.append('A separate fictional GPS gap and heart-rate gap demonstrate unavailable data.')
+    return assemble_race('Burro Dash · fictional 10K preview' if variant == 'classic' else 'Burro Dash · fictional signal-gap preview', 'HKWorkoutActivityTypeRunning', start, end,
                          raw, hr, pauses, warnings, 'Fictional demo generator',
                          active_s=sample_count*interval, recorded_distance_m=10000, energy_kcal=840, synthetic=1)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--variant', choices=['classic', 'award-gap'], default='classic')
     parser.add_argument('--db', default='runtime/workout.sqlite')
     parser.add_argument('--replace', action='store_true', help='Explicitly replace an existing workout database')
     args = parser.parse_args(argv)
     try:
-        data = demo_data()
+        data = demo_data(args.variant)
         path = write_database(Path(args.db), data, args.replace)
     except (ImportError, OSError) as exc:
         parser.exit(2, f'Demo failed: {exc}\n')

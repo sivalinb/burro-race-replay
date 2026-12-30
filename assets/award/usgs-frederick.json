@@ -1,0 +1,21 @@
+{
+  "bounds": {
+    "left": 0.20818641993384304,
+    "right": 0.2087024689550458,
+    "top": 0.37805280907461203,
+    "bottom": 0.3783796401213737
+  },
+  "extent": {
+    "xmin": -11694434.090229634,
+    "ymin": 4873937.951442009,
+    "xmax": -11673753.417094357,
+    "ymax": 4887035.711094351,
+    "spatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    }
+  },
+  "source": "USGS The National Map / USGSTopo",
+  "bounds_requested": "-105.02,40.055,-104.90,40.145",
+  "retrieved": "2026-12-30"
+}

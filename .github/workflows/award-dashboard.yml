@@ -1,0 +1,39 @@
+name: Golden Grot dashboard checks
+on:
+  push:
+    paths: ['scripts/**', 'panels/**', 'assets/award/**', 'tests/**', '.github/workflows/award-dashboard.yml']
+  pull_request:
+    paths: ['scripts/**', 'panels/**', 'assets/award/**', 'tests/**', '.github/workflows/award-dashboard.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s tests -v
+      - run: node tests/test_replay.cjs
+      - run: |
+          python3 scripts/build_dashboard.py
+          python3 scripts/build_dashboard.py --edition award
+          python3 scripts/build_dashboard.py --check
+          python3 scripts/build_dashboard.py --edition award --check
+          python3 scripts/make_award_preview.py
+
+  native-grafana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run real Grafana and signed SQLite integration
+        run: bash scripts/test_native_award.sh

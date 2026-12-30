@@ -60,10 +60,10 @@ class FakeNode {
 }
 
 // Build the fixture from the real template: missing IDs must fail instead of being invented.
-function templateDom() {
+function templateDom(template=panelHtml) {
   const html = new FakeNode('document'), nodes = {}, stack = [html];
   const voidTags = new Set(['input', 'img', 'br', 'hr', 'meta', 'link']);
-  for (const match of panelHtml.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*)>/g)) {
+  for (const match of template.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*)>/g)) {
     const [, closing, tag, attrs] = match;
     if (closing) { assert.equal(stack.pop().tag, tag, `Mismatched template closing tag ${tag}`); continue; }
     const node = new FakeNode(tag);
@@ -98,8 +98,9 @@ function frames(tables, vector = false) {
   };
 }
 
-function fixture({vector = false, synthetic = 1, reducedMotion = true, raceChanges = {}, points: customPoints} = {}) {
-  const {nodes, root, html} = templateDom();
+function fixture({vector = false, synthetic = 1, reducedMotion = true, raceChanges = {}, points: customPoints, award=false, customSplits=[], customHR, customCompanion=[]} = {}) {
+  const awardHtml=award?panelHtml.replace('class="br waiting"', 'class="br waiting award"').replace('<section class="course"', '<div class="award-layout"><section class="course"').replace('</section>\n  <footer','</section>'+fs.readFileSync(path.join(path.dirname(panelPath),'../award/insights.html'),'utf8')+'</div>\n  <footer'):panelHtml;
+  const {nodes, root, html} = templateDom(awardHtml);
   const race = {
     title: 'Fictional fixture', start_time: '2026-01-01T00:00:00Z', source: 'Fixture Watch',
     synthetic, point_count: 5, hr_count: 2, gps_distance_m: 1000, elapsed_s: 120,
@@ -112,7 +113,7 @@ function fixture({vector = false, synthetic = 1, reducedMotion = true, raceChang
     {elapsed_s: 70, distance_m: 200, lat: 40, lon: -104.996, elevation_m: 110, pace_s_km: null, segment: 2},
     {elapsed_s: 100, distance_m: 1000, lat: 40, lon: -104.990, elevation_m: 120, pace_s_km: 600, segment: 2},
   ];
-  const tables = {A: [race], B: points, C: [], D: [{elapsed_s: 20, bpm: 150}, {elapsed_s: 70, bpm: 160}]};
+  const tables = {A: [race], B: points, C: customSplits, D: customHR || [{elapsed_s: 20, bpm: 150}, {elapsed_s: 70, bpm: 160}],G5:customCompanion};
   const data = frames(tables, vector);
   const media = new FakeNode();
   media.matches = reducedMotion;
@@ -136,7 +137,7 @@ function fixture({vector = false, synthetic = 1, reducedMotion = true, raceChang
     fetch: () => { throw new Error('The replay test must not make network requests'); },
     XMLHttpRequest: class { constructor() { throw new Error('Network access is not available in this test'); } },
   };
-  vm.runInNewContext(panelCode, context, {filename: panelPath});
+  vm.runInNewContext((award?fs.readFileSync(path.join(path.dirname(panelPath),'../award/insights.js'),'utf8')+'\n':'')+panelCode, context, {filename: panelPath});
   return {
     nodes, root, html, media, document, data, tables, createdImages, queuedFrames,
     seek: seconds => { nodes.seek.value = seconds / race.elapsed_s * 1000; nodes.seek.emit('input'); },
@@ -363,6 +364,71 @@ test('Failed map tiles retain the GPS trace and unmount cleans replay callbacks'
   const before = f.nodes['data-notice'].textContent;
   update({state: 'Done', series: []});
   assert.equal(f.nodes['data-notice'].textContent, before, 'Disposed callbacks must not mutate the panel');
+});
+
+
+
+test('Award insights distinguish GPS gaps, watch pause, HR freshness and query errors', () => {
+ const f=fixture({award:true}), n=f.nodes;
+ f.seek(35);
+ assert.equal(n['award-distance'].textContent,'—'); // disconnected edge starts after 30
+ assert.equal(n['award-hr'].textContent,'150 bpm');
+ f.seek(55);
+ assert.equal(n['award-distance'].textContent,'—');
+ assert.equal(n['replay-label'].textContent,'WATCH PAUSED');
+ assert.equal(n['award-hr'].textContent,'—'); // prior sample too old
+ f.seek(80);
+ assert.equal(n['award-distance'].textContent,'0.20 km');
+ assert.equal(n['award-elevation'].textContent,'110 m');
+ assert.equal(n['award-hr'].textContent,'160 bpm');
+ assert.equal(n['award-coverage'].textContent,'42% connected track time');
+ f.click('award-pause');
+ assert.equal(n['replay-label'].textContent,'WATCH PAUSED');
+ assert.equal(n['replay-clock'].textContent,'0:50');
+ assert(!n['award-gap'].disabled);
+ f.click('award-gap');
+ assert.equal(n['award-distance'].textContent,'—');
+ f.html.__burroUpdate({error:{message:'bad query'}});
+ assert.equal(n['award-split'].textContent,'Query unavailable');
+ assert.equal(n['award-hr'].textContent,'—');
+ assert(n['award-pause'].disabled);
+ f.seek(80); assert.equal(n['award-hr'].textContent,'—');
+});
+test('Award companion cards reject invented readings for recorded workouts',()=>{
+ const rows=[{elapsed_s:20,fictional_pace_min_km:10,fictional_hr_bpm:75,fictional_hydration_index:80}];
+ const sim=fixture({award:true,customCompanion:rows});sim.seek(20);
+ assert.equal(sim.nodes['award-burro-hr'].textContent,'75');
+ const real=fixture({award:true,synthetic:0,customCompanion:rows});real.seek(20);
+ assert.equal(real.nodes['award-burro-hr'].textContent,'—');
+ assert.match(real.nodes['award-companion-note'].textContent,/NOT MEASURED/);
+ sim.seek(80);assert.equal(sim.nodes['award-burro-hr'].textContent,'—');
+});
+test('Award slowest full split is deterministic and ignores partial split; cursor returns observed sample', () => {
+ const f=fixture({award:true,points:[
+  {elapsed_s:0,distance_m:0,lat:40,lon:-105,segment:0,elevation_m:100},
+  {elapsed_s:20,distance_m:1000,lat:40,lon:-104.99,segment:0,elevation_m:110},
+  {elapsed_s:80,distance_m:2000,lat:40,lon:-104.98,segment:1,elevation_m:120},
+  {elapsed_s:120,distance_m:2500,lat:40,lon:-104.97,segment:1,elevation_m:125}
+ ],raceChanges:{pauses_json:'[]',gps_distance_m:2500},customSplits:[
+  {km:1,distance_m:1000,pace_s_km:20,is_partial:0},
+  {km:2,distance_m:1000,pace_s_km:60,is_partial:0},
+  {km:3,distance_m:500,pace_s_km:80,is_partial:1}
+ ]});
+ assert.match(f.nodes['award-slow-note'].textContent,/^Km 2/);
+ f.click('award-slow');assert.equal(f.nodes['award-distance'].textContent,'—'); // midpoint falls in discontinuity
+ const g=fixture({award:true,points:[
+  {elapsed_s:0,distance_m:0,lat:40,lon:-105,segment:0},
+  {elapsed_s:20,distance_m:1000,lat:40,lon:-104.99,segment:0},
+  {elapsed_s:80,distance_m:2000,lat:40,lon:-104.98,segment:0},
+  {elapsed_s:120,distance_m:2500,lat:40,lon:-104.97,segment:0}
+ ],raceChanges:{pauses_json:'[]'},customSplits:[
+  {km:1,distance_m:1000,pace_s_km:20,is_partial:0},
+  {km:2,distance_m:1000,pace_s_km:60,is_partial:0},
+  {km:3,distance_m:500,pace_s_km:80,is_partial:1}
+ ]});
+ g.click('award-slow');
+ assert.equal(g.nodes['replay-clock'].textContent,'0:50');
+ assert.equal(g.nodes['award-distance'].textContent,'1.00 km');
 });
 
 console.log(`${count} replay behavior tests passed; fictional fixtures, fake DOM, no network requests.`);

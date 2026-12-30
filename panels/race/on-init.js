@@ -19,30 +19,43 @@ if (htmlNode.__burroCleanup) htmlNode.__burroCleanup();
     return Array.from({length},(_,i)=>Object.fromEntries(frame.fields.map(f=>[f.name,typeof f.values?.get==='function'?f.values.get(i):f.values?.[i]??null])));
   }
   function bracket(a,t,key='elapsed_s'){let lo=0,hi=a.length;while(lo<hi){const mid=(lo+hi)>>1;if(a[mid][key]<=t)lo=mid+1;else hi=mid;}return Math.max(0,lo-1);}
+  const award=typeof createAwardInsights==='function'?createAwardInsights(el,clock,listen,t=>{play(false);state.time=Math.max(0,Math.min(state.race?.elapsed_s||0,t));render();}):null;
   const sprite=htmlGraphics.customProperties?.sprite;
   if(typeof sprite==='string'&&sprite.startsWith('data:image/png;base64,')){el('runner-marker').querySelector('image').setAttribute('href',sprite);}
-  function play(value){state.playing=Boolean(value&&state.race);root.classList.toggle('paused',!state.playing);text('play',state.playing?'Ⅱ Pause':'▶ Play');el('play').setAttribute('aria-label',state.playing?'Pause race replay':'Play race replay');el('play').setAttribute('aria-pressed',String(state.playing));state.last=performance.now();}
+  function play(value){state.playing=Boolean(value&&state.race);root.classList.toggle('paused',!state.playing);text('play',award?(state.playing?'Pause':'Play'):(state.playing?'Ⅱ Pause':'▶ Play'));el('play').setAttribute('aria-label',state.playing?'Pause race replay':'Play race replay');el('play').setAttribute('aria-pressed',String(state.playing));state.last=performance.now();}
   function drawRoute(){
     const pts=state.points,group=el('course-markers');group.replaceChildren();
     text('no-route',pts.length?'':'No GPS route in this workout');
     el('runner-marker').style.display=pts.length?'':'none';
-    if(!pts.length){el('map-tiles').replaceChildren();el('map-attribution').hidden=true;mapKey='';for(const id of ['route-shadow','route-base','route-progress','route-progress-glow'])el(id).setAttribute('d','');return;}
+    if(!pts.length){root.classList.remove('topo');el('map-tiles').replaceChildren();el('map-attribution').hidden=true;mapKey='';for(const id of ['route-shadow','route-base','route-progress','route-progress-glow'])el(id).setAttribute('d','');return;}
     const lat0=pts.reduce((sum,p)=>sum+p.lat,0)/pts.length;
     const lonOrigin=(pts[0].lon+180)/360;
     const coords=pts.map(p=>{let x=(p.lon+180)/360;while(x-lonOrigin>.5)x-=1;while(x-lonOrigin<-.5)x+=1;const lat=Math.max(-85.05112878,Math.min(85.05112878,p.lat))*Math.PI/180;return {x,y:(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2};});
     let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;coords.forEach(p=>{minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
-    fitZoom=Math.max(2,Math.min(18,Math.floor(Math.log2(Math.min(650/Math.max(maxX-minX,1e-8),280/Math.max(maxY-minY,1e-8))/256))));
-    const zoom=mapZoom??fitZoom,world=256*2**zoom,left=(minX+maxX)/2*world-460,top=(minY+maxY)/2*world-245;
+    const fit=Math.log2(Math.min(650/Math.max(maxX-minX,1e-8),(award?330:280)/Math.max(maxY-minY,1e-8))/256);
+    const fictionalAward=award&&Number(state.race.synthetic)===1;
+    fitZoom=Math.max(2,Math.min(18,fictionalAward?fit:Math.floor(fit)));
+    const zoom=mapZoom??fitZoom,world=256*2**zoom,left=(minX+maxX)/2*world-460,top=(minY+maxY)/2*world-(fictionalAward?220:245);
     state.xy=coords.map(p=>({x:p.x*world-left,y:p.y*world-top}));
     const scale=world/(40075016.686*Math.cos(lat0*Math.PI/180));
     const real=Number(state.race.synthetic)!==1;
-    root.classList.toggle('real-map',real);el('map-attribution').hidden=!real;
-    text('map-caption',real?'':'FICTIONAL COURSE · NO REAL LOCATION');
-    text('route-kind',real?'OpenStreetMap · north up':'Fictional route · north up');
-    const key=real?[zoom,left.toFixed(3),top.toFixed(3)].join(':'):'demo';
+    const topo=fictionalAward&&Array.isArray(htmlGraphics.customProperties?.topomaps)?htmlGraphics.customProperties.topomaps.find(m=>m.bounds&&minX>=m.bounds.left&&maxX<=m.bounds.right&&minY>=m.bounds.top&&maxY<=m.bounds.bottom&&typeof m.image==='string'&&m.image.startsWith('data:image/jpeg;base64,')):null;
+    root.classList.toggle('real-map',real);root.classList.toggle('topo',Boolean(topo));el('map-attribution').hidden=!real&&!topo;
+    const credit=el('map-attribution');
+    // A different attribution is intentionally only set by the award edition; the original stays unchanged.
+    if(award) {
+      if(topo)credit.textContent='Map services and data available from U.S. Geological Survey, National Geospatial Program. Fictional route; not for navigation.';
+      else {credit.replaceChildren(); const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener noreferrer';osm.textContent='© OpenStreetMap contributors';credit.appendChild(osm);}
+    }
+    text('map-caption',real?'':topo?'FICTIONAL TRACK · NOT FOR NAVIGATION':'FICTIONAL COURSE · NO REAL LOCATION');
+    text('route-kind',real?'OpenStreetMap · north up':topo?'USGS Topo · '+topo.locality+', Colorado · fictional path':'Fictional route · north up');
+    const key=real||topo?[topo?.locality||'osm',zoom,left.toFixed(3),top.toFixed(3)].join(':'):'demo';
     if(key!==mapKey){
       mapKey=key;const tiles=el('map-tiles');tiles.replaceChildren();
-      if(real){
+      if(topo) {
+        const b=topo.bounds;
+        svg('image',{x:b.left*world-left,y:b.top*world-top,width:(b.right-b.left)*world,height:(b.bottom-b.top)*world,href:topo.image,'data-topomap':topo.locality,preserveAspectRatio:'none'},tiles);
+      } else if(real){
         const count=2**zoom;
         const template=htmlGraphics.customProperties?.tileUrl||'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
         for(let x=Math.floor(left/256);x<=Math.floor((left+920)/256);x++)for(let y=Math.floor(top/256);y<=Math.floor((top+420)/256);y++){
@@ -87,14 +100,15 @@ if (htmlNode.__burroCleanup) htmlNode.__burroCleanup();
     el('runner-marker').style.display=pts.length&&!beforeRoute?'':'none';
     root.classList.toggle('gap',Boolean(gap||watchPause||beforeRoute||afterRoute||!pts.length));
     const ended=t>=duration;
+    if(award)award.render(t,Boolean(pts.length&&!watchPause&&!beforeRoute&&!afterRoute&&!gap),positionTime);
     const replayLabel=ended?'FINISHED':watchPause?'WATCH PAUSED':!pts.length?'NO GPS ROUTE':beforeRoute?'AWAITING GPS':afterRoute?'GPS ENDED':gap?'GPS GAP':state.playing?`REPLAYING · ${state.speed}×`:'PAUSED · SCRUB TO EXPLORE';
     text('replay-label',replayLabel);
   }
   function update(data){
-    if(state.disposed)return;if(data?.error||data?.errors?.length){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';text('data-notice','Workout query failed. Last replay is paused; check the Grafana data source.');return;}
+    if(state.disposed)return;if(data?.error||data?.errors?.length){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';if(award)award.invalidate();text('data-notice','Workout query failed. Last replay is paused; check the Grafana data source.');return;}
     const frames={};for(const f of data?.series||[])frames[f.refId]=rows(f);
-    if(!frames.A?.length){if(data?.state!=='Loading'&&data?.state!=='NotStarted'){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';text('data-notice','No workout row is available. Import a workout or create the fictional preview, then refresh.');}return;}
-    const race=frames.A[0];if(!number(race.elapsed_s)||race.elapsed_s<=0){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';text('data-notice','The workout duration is missing or invalid. Reimport the workout before replaying.');return;}
+    if(!frames.A?.length){if(data?.state!=='Loading'&&data?.state!=='NotStarted'){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';if(award)award.invalidate();text('data-notice','No workout row is available. Import a workout or create the fictional preview, then refresh.');}return;}
+    const race=frames.A[0];if(!number(race.elapsed_s)||race.elapsed_s<=0){play(false);el('data-notice').hidden=false;el('data-notice').className='notice error';if(award)award.invalidate();text('data-notice','The workout duration is missing or invalid. Reimport the workout before replaying.');return;}
     state.race=race;
     state.points=(frames.B||[]).filter(p=>number(p.elapsed_s)&&p.elapsed_s>=0&&p.elapsed_s<=race.elapsed_s&&number(p.lat)&&Math.abs(p.lat)<=90&&number(p.lon)&&Math.abs(p.lon)<=180&&number(p.distance_m)&&p.distance_m>=0&&number(p.segment)).sort((a,b)=>a.elapsed_s-b.elapsed_s);
     state.pauses=[];try{const pauses=JSON.parse(race.pauses_json||'[]');if(Array.isArray(pauses))state.pauses=pauses.filter(p=>number(p.start_s)&&number(p.end_s)&&p.end_s>p.start_s).map(p=>({start_s:Math.max(0,p.start_s),end_s:Math.min(race.elapsed_s,p.end_s)})).filter(p=>p.end_s>p.start_s).sort((a,b)=>a.start_s-b.start_s);}catch{}
@@ -104,7 +118,7 @@ if (htmlNode.__burroCleanup) htmlNode.__burroCleanup();
     let warnings=[];try{const notes=JSON.parse(race.warnings_json||'[]');if(Array.isArray(notes))warnings=notes.filter(note=>typeof note==='string');}catch{}
     el('data-notice').className='notice';el('data-notice').hidden=!simulated&&!warnings.length;
     text('data-notice',simulated?'Fictional course for preview. Import an Apple Watch workout to replay your recorded route.':warnings.join(' · '));
-    text('race-subtitle',simulated?'A fictional trail preview':race.recorded_start_time||race.start_time||'Recorded course');
+    text('race-subtitle',award?(simulated?'Pack-burro race journal · fictional preview':'Pack-burro race journal · '+(race.recorded_start_time||race.start_time||'recorded course')):simulated?'A fictional trail preview':race.recorded_start_time||race.start_time||'Recorded course');
     text('replay-end',clock(race.elapsed_s));
     text('quality-note','Historical replay · local SQLite');
     let device={};try{const metadata=JSON.parse(race.device_metadata_json||'{}');device=metadata.exported_device||metadata;}catch{}
@@ -114,6 +128,7 @@ if (htmlNode.__burroCleanup) htmlNode.__burroCleanup();
     const exported=[device.model,hardware,software?'software '+software:null].filter(Boolean).join(' / ');
     text('device-details',`${model} (${provenance})${exported?' · Export: '+exported:''}`);
     el('device-details').title=race.source?'Recorded by '+race.source:'Export source unavailable';
+    if(award)award.update(race,state.points,state.pauses,frames.C||[],frames.D||[],frames.G5||[]);
     drawRoute();state.time=Math.min(state.time,race.elapsed_s);if(changed)play(!media.matches);render();
   }
   listen(el('map-in'),'click',()=>{mapZoom=Math.min(19,(mapZoom??fitZoom)+1);drawRoute();render();});listen(el('map-out'),'click',()=>{mapZoom=Math.max(2,(mapZoom??fitZoom)-1);drawRoute();render();});listen(el('map-fit'),'click',()=>{mapZoom=null;drawRoute();render();});

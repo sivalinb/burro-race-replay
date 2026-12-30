@@ -1,0 +1,66 @@
+"""Award edition contract tests; use only generated fictional SQLite fixtures."""
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import build_dashboard as builder
+import install_grafana as installer
+from import_workout import write_database
+from make_demo import demo_data
+from make_award_preview import make_preview
+
+
+class AwardTests(unittest.TestCase):
+    def test_separate_dashboard_and_source(self):
+        original = json.loads(builder.build())
+        award = json.loads(builder.build('award'))
+        self.assertEqual(original['uid'], 'burro-race-replay')
+        self.assertEqual(award['uid'], builder.AWARD_UID)
+        self.assertEqual(original['panels'][-1]['id'], award['panels'][1]['id'])
+        self.assertEqual(award['panels'][1]['gridPos']['y'], 5)
+        self.assertEqual(award['panels'][0]['type'],'marcusolsson-dynamictext-panel')
+        self.assertEqual(award['panels'][2]['type'],'volkovlabs-echarts-panel')
+        self.assertTrue(all(p['gridPos']['y'] >=56 for p in award['panels'][5:]))
+        self.assertEqual(len(award['panels']), 15)
+        self.assertEqual(len(installer.dashboard_targets(award,source_uid=builder.AWARD_SOURCE_UID)),19)
+        with self.assertRaises(RuntimeError):
+            installer.dashboard_targets(award)
+        self.assertNotIn('award-distance',original['panels'][-1]['options']['html'])
+        self.assertIn('award-distance',award['panels'][1]['options']['html'])
+
+    def test_both_fictional_workouts_execute_every_query(self):
+        award=json.loads(builder.build('award'))
+        for name in ('classic','award-gap'):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                db=Path(tmp)/'fixture.sqlite'
+                write_database(db,demo_data(name))
+                with sqlite3.connect(db) as conn:
+                    self.assertEqual(conn.execute('select synthetic from race').fetchall(),[(1,)])
+                    for t in installer.dashboard_targets(award,source_uid=builder.AWARD_SOURCE_UID):
+                        conn.execute(t['queryText']).fetchall()
+                    segments=conn.execute('select count(distinct segment) from route_points').fetchone()[0]
+                    self.assertEqual(segments,2 if name=='classic' else 3)
+                    sim=next(t for t in installer.dashboard_targets(award,source_uid=builder.AWARD_SOURCE_UID) if t['refId']=='G3')
+                    rows=conn.execute(sim['queryText']).fetchall()
+                    self.assertTrue(rows);self.assertTrue(any(row[1] is None and row[2] is None and row[3] is None for row in rows))
+                    conn.execute('UPDATE race SET synthetic=0')
+                    self.assertEqual(conn.execute(sim['queryText']).fetchall(),[])
+                    conn.execute('UPDATE race SET synthetic=1')
+                    gaps=conn.execute('select max(dt) from (select elapsed_s-lag(elapsed_s) over(order by elapsed_s) dt from heart_rate)').fetchone()[0]
+                    self.assertEqual(gaps,16 if name=='classic' else 96)
+
+    def test_offline_preview_has_only_fictional_data_and_no_external_loader(self):
+        html=make_preview()
+        self.assertIn('Offline preview of the actual Grafana replay panel',html)
+        self.assertIn('not a running Grafana server',html)
+        self.assertIn('award-gap',html)
+        self.assertIn('classic',html)
+        self.assertNotIn('<script src=',html)
+        self.assertEqual(html.count('</script>'),1)
+
+
+if __name__=='__main__': unittest.main()

@@ -1,3 +1,29 @@
+# Between Hoofbeats — Siva & Miles
+
+*Four hooves. Two feet. One team.*
+
+Pack burro racing is Colorado's summer heritage sport. My Apple Watch can tell me how far I ran and how my heart rate changed, but it cannot tell me how Miles, my burro teammate, is doing. That is why I built a Grafana field journal: to relive the course, understand the moments that changed our pace, and remember what the data cannot tell us.
+
+![Dark Colorado field journal in Grafana, with real USGS topography and an invented race](docs/images/award-replay.jpg)
+
+*Public demonstration: real Grafana 12.1.1 renderer, fictional SQL fixture frames, real credited USGS topography. This is an invented course, not my recorded route. Native SQLite integration is checked separately by CI.*
+
+### Follow the race in three moments
+
+1. **Find the slow kilometer.** Jump to the slowest complete kilometer, see elapsed pace and climbing together, and distinguish time spent paused from the remaining elapsed time.
+2. **Watch the map go quiet.** When GPS disappears, the trail stops. The runner's independently sampled heart rate can remain visible; stale measurements are withheld. Missing data is part of the story.
+3. **Remember the other teammate.** A care notebook records what people need to observe and confirm. The companion charts explore what future instrumented data might look like; all burro pace, heart rate and hydration-index values in the public demo are explicitly invented.
+
+![Grafana Business Text care notebook and Business Charts fictional companion analytics](docs/images/award-care.jpg)
+
+*The care notebook and companion analytics are illustrative; no separate sensor was fitted to Miles. The unitless hydration index has no diagnostic or care threshold.*
+
+**Try it yourself:** [Run the Grafana edition or generate an offline interactive preview](docs/golden-grot.md) · [The story, design choices and reproducibility](docs/award-story.md) · [Automated checks](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml).
+
+The original replay and community rehearsal are preserved below. The award edition is an opt-in dashboard with its own UID, built from source. Raw Watch exports and precise course data stay local; the examples use generated fixtures only.
+
+---
+
 # Siva & Miles — Keeping a Living Tradition Alive
 
 **Siva is the runner. Miles is the burro. Together, they are a team.**
@@ -13,6 +39,8 @@ The seeded software comparison is reproducible: **87 → 0 false closures across
 This repository is public. Anyone with the link can view the Google Doc and video. [Submission resources](community-rehearsal/docs/SUBMISSION.md) link the full package.
 
 # Burro Race Replay · Siva & Miles
+
+Optional [Golden Grot edition](docs/golden-grot.md): a replay-first experience with cursor-linked race insights, explicit signal quality, and a fictional-only offline preview. The original dashboard remains the default.
 
 A personal race journal inside **Grafana**: native panels at the top analyze distance, duration, heart rate, pace, elevation and kilometer splits. A simple animated course replay at the bottom follows Siva and Miles along the recorded timestamps. The illustrated team is based on supplied race and portrait photos, with the face revised using the clearer reference portraits.
 
