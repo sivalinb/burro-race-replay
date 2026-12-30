@@ -193,6 +193,12 @@ def build(edition="original"):
         dashboard.update(uid=AWARD_UID, title='Siva & Miles | Four Hooves, Two Feet', description='Golden Grot edition: a replay-first personal race journal with cursor-aligned insight and explicit signal quality.')
         dashboard['tags'].append('golden-grot')
         dashboard['style'] = 'dark'
+        dashboard['links'] = [{
+            'title': 'Explore project on GitHub', 'type': 'link',
+            'url': 'https://github.com/sivalinb/burro-race-replay',
+            'icon': 'external link', 'tooltip': 'Source code, reproducible demo and project story',
+            'targetBlank': True, 'includeVars': False, 'keepTime': False, 'asDropdown': False, 'tags': []
+        }]
         replay['title'] = 'Siva & Miles | Explore the recorded journey'
         replay['gridPos'].update(y=7, h=25)
         replay['targets'].append(query('G5',companion_query()))

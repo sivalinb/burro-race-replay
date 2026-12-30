@@ -24,6 +24,11 @@ class AwardTests(unittest.TestCase):
         self.assertEqual(award['panels'][1]['gridPos']['y'], award['panels'][0]['gridPos']['h'])
         self.assertIn('Miles is a burro (donkey)', award['panels'][0]['options']['content'])
         self.assertIn('Learn about the sport', award['panels'][0]['options']['content'])
+        self.assertIn('https://github.com/sivalinb/burro-race-replay', award['panels'][0]['options']['content'])
+        self.assertEqual(award['links'][0]['url'], 'https://github.com/sivalinb/burro-race-replay')
+        self.assertNotIn('https://github.com/sivalinb/burro-race-replay', str(original.get('links', [])))
+        self.assertIn("backgroundColor:'transparent'", award['panels'][2]['options']['getOption'])
+        self.assertIn("backgroundColor:'transparent'", award['panels'][4]['options']['getOption'])
         care, companion = award['panels'][3:5]
         self.assertEqual(care['gridPos']['h'], companion['gridPos']['h'])
         self.assertEqual(care['gridPos']['y'], companion['gridPos']['y'])

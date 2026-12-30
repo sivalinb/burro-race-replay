@@ -1,12 +1,12 @@
 # Golden Grot edition: Siva & Miles
 
-**Status:** Separate midnight-blue Colorado field journal and read-only datasource; fictional-only preview.
+**Status:** Separate native-dark Colorado field journal and read-only datasource; fictional-only preview.
 The original dashboard UID, default build, default demo and install behavior are retained.
 No private workout data was needed or used to create the award examples.
 
 ## What changes
 
-- A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels share the midnight-blue theme.
+- A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels use Grafana’s native dark canvas; the custom panels have transparent backgrounds. The introduction and toolbar link directly to the public GitHub project.
 - Replay first, with a responsive side panel showing the latest recorded route sample
   and independently recent runner HR at the current cursor.
 - Three jump buttons: slowest full kilometer, first recorded watch pause, longest
