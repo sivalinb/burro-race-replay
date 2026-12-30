@@ -6,7 +6,7 @@ Pack burro racing is Colorado's summer heritage sport. My Apple Watch can tell m
 
 ![Dark Colorado field journal in Grafana, with real USGS topography and an invented race](docs/images/award-replay.jpg)
 
-*Public demonstration: real Grafana 12.1.1 renderer, fictional SQL fixture frames, real credited USGS topography. This is an invented course, not my recorded route. The native Grafana/SQLite installation and browser interactions also passed on December 30, 2026; see the verification record.*
+*Public demonstration: real Grafana 12.1.1 and native read-only SQLite plugin, fictional generated workout data, real credited USGS topography. This is an invented course, not my recorded route. The native Grafana/SQLite installation and browser interactions also passed on December 30, 2026; see the verification record.*
 
 ### Follow the race in three moments
 

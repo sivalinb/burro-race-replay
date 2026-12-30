@@ -1,12 +1,12 @@
 # Golden Grot edition: Siva & Miles
 
-**Status:** Separate dark Colorado field journal and read-only datasource; fictional-only preview.
+**Status:** Separate midnight-blue Colorado field journal and read-only datasource; fictional-only preview.
 The original dashboard UID, default build, default demo and install behavior are retained.
 No private workout data was needed or used to create the award examples.
 
 ## What changes
 
-- Replay first, with a responsive side panel showing the latest recorded route sample
+- A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels share the midnight-blue theme.\n- Replay first, with a responsive side panel showing the latest recorded route sample
   and independently recent runner HR at the current cursor.
 - Three jump buttons: slowest full kilometer, first recorded watch pause, longest
   unconnected GPS interval outside known pauses. A split's time can include pauses
@@ -80,7 +80,7 @@ adapter; Business Text and Business Charts actually rendered and all 21 refs
 (including two additional native Geomap segment refs) were exercised. That
 fixture adapter is not the native SQLite plugin. In the cloud test environment the real Grafana 12.1.1 process
 started, but its SQLite plugin could not open the Unix socket under the sandbox.
-Native Grafana + SQLite end-to-end verification subsequently passed on December 30, 2026 on macOS with Colima and Grafana 12.1.1. All four pinned catalog plugins loaded; the original and award installers queried the native SQLite source, saved isolated 11- and 15-panel dashboards, and the actual award dashboard rendered in the browser. The slowest-split jump paused at Km 5; the GPS-gap jump withheld all GPS and fictional companion values while independently fresh runner HR remained available. Both Business Text and Business Charts panels rendered. All 17 Python and 14 JavaScript tests passed on that same checkout. The running instance uses only two generated fictional workout databases and listens on localhost.
+Native Grafana + SQLite end-to-end verification subsequently passed on December 30, 2026 on macOS with Colima and Grafana 12.1.1. All four pinned catalog plugins loaded; the original and award installers queried the native SQLite source, saved isolated 11- and 15-panel dashboards, and the actual award dashboard rendered in the browser. The slowest-split jump paused at Km 5; the GPS-gap jump withheld all GPS and fictional companion values while independently fresh runner HR remained available. Both Business Text and Business Charts panels rendered. All 17 Python and 14 JavaScript tests passed, including non-overlapping panel layouts and equal-height care/companion panels. The native browser test confirmed the introduction fits at laptop and desktop widths, and the care card fills its 528 px content panel exactly. The repository screenshots are current actual Grafana captures, not the earlier test adapter. The running instance uses only two generated fictional workout databases and listens on localhost.
 
 The repository includes a separate native integration job: `bash scripts/test_native_award.sh`. It launches an isolated, loopback-only Grafana 12.1.1 Docker container using four pinned plugins; the original and award dashboards must each pass their actual API queries and remain separate. Only the two fictional fixtures are mounted. See its [current CI result](https://github.com/sivalinb/burro-race-replay/actions/workflows/award-dashboard.yml); a CI pass demonstrates reproducible installation, not continuous operation of a personal instance.
 

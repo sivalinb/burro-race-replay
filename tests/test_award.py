@@ -21,7 +21,19 @@ class AwardTests(unittest.TestCase):
         self.assertEqual(original['uid'], 'burro-race-replay')
         self.assertEqual(award['uid'], builder.AWARD_UID)
         self.assertEqual(original['panels'][-1]['id'], award['panels'][1]['id'])
-        self.assertEqual(award['panels'][1]['gridPos']['y'], 5)
+        self.assertEqual(award['panels'][1]['gridPos']['y'], award['panels'][0]['gridPos']['h'])
+        self.assertIn('Miles is a burro (donkey)', award['panels'][0]['options']['content'])
+        self.assertIn('Learn about the sport', award['panels'][0]['options']['content'])
+        care, companion = award['panels'][3:5]
+        self.assertEqual(care['gridPos']['h'], companion['gridPos']['h'])
+        self.assertEqual(care['gridPos']['y'], companion['gridPos']['y'])
+        self.assertEqual(care['gridPos']['w'] + companion['gridPos']['w'], 24)
+        self.assertIn('height:100%', care['options']['styles'])
+        for i, first in enumerate(award['panels']):
+            a = first['gridPos']
+            for second in award['panels'][i+1:]:
+                b = second['gridPos']
+                self.assertFalse(a['x'] < b['x'] + b['w'] and b['x'] < a['x'] + a['w'] and a['y'] < b['y'] + b['h'] and b['y'] < a['y'] + a['h'], (first['title'], second['title']))
         self.assertEqual(award['panels'][0]['type'],'marcusolsson-dynamictext-panel')
         self.assertEqual(award['panels'][2]['type'],'volkovlabs-echarts-panel')
         self.assertTrue(all(p['gridPos']['y'] >=56 for p in award['panels'][5:]))

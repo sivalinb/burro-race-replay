@@ -158,22 +158,22 @@ def editorial_panels():
     evidence=json.loads((ROOT/'community-rehearsal/evidence/evaluation.json').read_text())
     care_html=(root/'care-note.html').read_text().replace('__BEFORE__',str(evidence['before']['false_closures'])).replace('__AFTER__',str(evidence['after']['false_closures'])).replace('__CASES__',str(evidence['before']['cases']))
     note = {'id': 201, 'type': 'marcusolsson-dynamictext-panel', 'pluginVersion': AWARD_PLUGIN_VERSIONS['marcusolsson-dynamictext-panel'],
-        'title': 'Field journal · context', 'transparent': True, 'gridPos': {'x':0,'y':0,'w':24,'h':5},
+        'title': 'Meet the team · introduction', 'transparent': True, 'gridPos': {'x':0,'y':0,'w':24,'h':7},
         'datasource': dict(SOURCE), 'targets': [query('G1', text_sql)], 'fieldConfig': {'defaults':{},'overrides':[]},
         'options': {'content': (root/'field-note.html').read_text(), 'styles': (root/'field-note.css').read_text().replace('__ARCHIVE_PHOTO__',award_asset('colorado-front-range-1873.jpg')),
             'renderMode':'everyRow', 'editor':{'format':'none','language':'html'}, 'editors':[],
             'afterRender':'','helpers':'','externalScripts':[],'externalStyles':[],'contentPartials':[],
             'defaultContent':'No workout has been loaded.','wrap':True}}
     chart = {'id': 202, 'type':'volkovlabs-echarts-panel','pluginVersion':AWARD_PLUGIN_VERSIONS['volkovlabs-echarts-panel'],
-        'title':'Field journal · split fingerprint','transparent':True,'gridPos':{'x':0,'y':30,'w':24,'h':11},
+        'title':'Field journal · split fingerprint','transparent':True,'gridPos':{'x':0,'y':32,'w':24,'h':9},
         'datasource':dict(SOURCE),'targets':[query('G2',chart_sql)],'fieldConfig':{'defaults':{},'overrides':[]},
         'options':{'getOption':(root/'split-fingerprint.js').read_text(),'renderer':'svg','editorMode':'code',
             'editor':{'format':'none'},'themeEditor':{'name':'default','config':'{}'},'map':'none',
             'visualEditor':{'dataset':[],'series':[],'code':''},'baidu':{'key':'','callback':'bmapReady'},
             'gaode':{'key':'','plugin':'AMap.Scale,AMap.ToolBar'},'google':{'key':'','callback':'gmapReady'}}}
-    companion = {**chart, 'id':203,'title':'Field journal · fictional companion signals','gridPos':{'x':10,'y':41,'w':14,'h':15},
+    companion = {**chart, 'id':203,'title':'Field journal · fictional companion signals','gridPos':{'x':12,'y':41,'w':12,'h':15},
         'targets':[query('G3',companion_sql)],'options':{**chart['options'],'getOption':(root/'companion.js').read_text()}}
-    care = {**note,'id':204,'title':'Field journal · burro care notebook','gridPos':{'x':0,'y':41,'w':10,'h':15},
+    care = {**note,'id':204,'title':'Care notebook · before, during, after','gridPos':{'x':0,'y':41,'w':12,'h':15},
         'targets':[query('G4',care_sql)],'options':{**note['options'],'content':care_html,'styles':(root/'care-note.css').read_text()}}
     return note, chart, care, companion
 
@@ -194,12 +194,12 @@ def build(edition="original"):
         dashboard['tags'].append('golden-grot')
         dashboard['style'] = 'dark'
         replay['title'] = 'Siva & Miles | Explore the recorded journey'
-        replay['gridPos'].update(y=5, h=25)
+        replay['gridPos'].update(y=7, h=25)
         replay['targets'].append(query('G5',companion_query()))
         options = replay['options']
         options['html'] = options['html'].replace('class="br waiting"', 'class="br waiting award"').replace('FOLLOW THE FOOTSTEPS', 'FOUR HOOVES · TWO FEET · ONE JOURNEY').replace('<section class="course"', '<div class="award-layout"><section class="course"').replace('</section>\n  <footer', '</section>' + (extras / 'insights.html').read_text() + '</div>\n  <footer')
         options['css'] += '\n' + (extras / 'insights.css').read_text().replace('__COLORADO_PHOTO__',award_asset('colorado-arapaho-refuge-2019.jpg'))
-        options['html'] = options['html'].replace('</section>', '<div class="trail-note"><div><span>THE TEAM RULE</span><strong>Finish as one.</strong><small>One runner, one burro, no riding.</small></div><div><span>CARE BEFORE PACE</span><strong>Observe the teammate.</strong><small>Handler and veterinary judgment stay with people. <a href="https://www.packburroracing.org/programs/rules" target="_blank" rel="noopener">WPBA recommendations</a>.</small></div></div></section>',1)
+        options['html'] = options['html'].replace('</section>', '<div class="trail-note"><div><span>THE TEAM RULE</span><strong>Finish as one.</strong><small>One runner, one burro (donkey), no riding.</small></div><div><span>CARE BEFORE PACE</span><strong>Observe the teammate.</strong><small>Handler and veterinary judgment stay with people. <a href="https://www.packburroracing.org/programs/rules" target="_blank" rel="noopener">WPBA recommendations</a>.</small></div></div></section>',1)
         options['html'] = options['html'].replace('</span></header>', '</span><span class="photo-credit">Arapaho National Wildlife Refuge, CO · Tom Koerner / USFWS · context photo</span></header>',1)
         properties=json.loads(options['codeData'])
         properties['topomaps']=topomaps()
@@ -208,7 +208,7 @@ def build(edition="original"):
         for p in dashboard['panels'][:-1]:
             p['gridPos']['y'] += 56
             # Native panels retain Grafana's real layout; darker ink reads on the light theme.
-            colors = {'#BFE1C1':'#B7CA96','#FFC77C':'#D9B982','#F299A5':'#D38B58','#B3A2FF':'#B8A9C4'}
+            colors = {'#BFE1C1':'#A3C9EE','#FFC77C':'#E9BD98','#F299A5':'#FFB77F','#B3A2FF':'#B8A9C4'}
             color = p.get('fieldConfig',{}).get('defaults',{}).get('color',{})
             if color.get('fixedColor') in colors:
                 color['fixedColor'] = colors[color['fixedColor']]
