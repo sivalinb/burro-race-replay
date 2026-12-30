@@ -6,7 +6,8 @@ No private workout data was needed or used to create the award examples.
 
 ## What changes
 
-- A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels share the midnight-blue theme.\n- Replay first, with a responsive side panel showing the latest recorded route sample
+- A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels share the midnight-blue theme.
+- Replay first, with a responsive side panel showing the latest recorded route sample
   and independently recent runner HR at the current cursor.
 - Three jump buttons: slowest full kilometer, first recorded watch pause, longest
   unconnected GPS interval outside known pauses. A split's time can include pauses
