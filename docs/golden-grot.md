@@ -7,7 +7,7 @@ No private workout data was needed or used to create the award examples.
 ## What changes
 
 - A short newcomer introduction explains that Miles is a burro (donkey), with links to the sport and Colorado races. Equal-height care and companion panels use Grafana’s native dark canvas; the custom panels have transparent backgrounds. The introduction and toolbar link directly to the public GitHub project.
-- The introduction links to the previously published real workout summary (9.77 km, 1:40:18 elapsed; calculated 10:16/km elapsed average). Exact GPS and HR samples stay local. Displayed replay data provenance is independently labelled.
+- The introduction links to the previously published real workout summary (9.77 km, 1:40:18 elapsed; calculated 10:16/km elapsed average). Exact GPS and HR samples stay local. The watch summary records the runner’s outing, not Miles’s presence or the cause of slowing. Displayed replay data provenance is independently labelled.
 - A question-first debrief above the map uses the same existing replay calculation and jump controls, without new queries or invented findings.
 - Replay first, with a responsive side panel showing the latest recorded route sample
   and independently recent runner HR at the current cursor.
@@ -15,19 +15,22 @@ No private workout data was needed or used to create the award examples.
   unconnected GPS interval outside known pauses. A split's time can include pauses
   and elapsed recording gaps; they are observations, not inferred causes.
 - Connected track time is the sum of adjacent same-segment intervals divided by the
-  workout's elapsed duration. It is not a sensor completeness or motion percentage.
+  workout's elapsed duration. In the hosted fictional replay, 94.6% is displayed as 95% when rounded to a whole percent. This is not GPS accuracy, sensor completeness, actual outing coverage, or a motion percentage.
   GPS snapshot values are withheld when a connection is unknown or the watch is
   paused; runner HR is withheld after 30 seconds without a prior accepted sample.
   A query failure clears the insight values rather than showing stale ones as current.
 - Two Grafana Business Text panels: data-driven field journal and human-care notebook.
 - Two Grafana Business Charts panels: split fingerprint (pace versus positive climb, partial split visibly distinct) and invented companion signal time series. The fictional burro pace, heart rate and **unitless** hydration index are mathematical demo inputs, not biological estimates or thresholds. They are gated on the database's synthetic flag, also shown at the cursor, and always blank for recorded workouts.
 - Real public-domain Colorado photography from NARA/USFWS and actual georeferenced USGS Topo rasters centered on Frederick and Vail are included with visible source credits. The lines over those real maps are invented and not a navigable course. The real local workout retains the existing OpenStreetMap basemap and recorded GPS coordinates.
-- Ten existing Grafana native analysis panels remain below the editorial panels.
+- Ten existing Grafana native analysis panels remain below the editorial panels. All award replay panels identify the selected workout as fictional preview or recorded locally via the origin banner and panel descriptions. The public hosted dashboard explicitly labels generated runner, course and companion panels as fictional replay.
 - Two fictional datasets: the original invented route and a separate signal-gap
   variant. The latter has a recorded pause, an independent GPS discontinuity and a
-  missing HR interval. Neither is a measurement of Siva, Miles or a real location.
+  missing HR interval. Neither is a measurement of Siva, Miles or a real location. Miles’s actual pace, heart rate and hydration were not measured.
+- The care notebook’s 87 → 0 false closures refers to [100 staged software scenarios](../community-rehearsal/evidence/evaluation.json); the research also evaluated 150 held-out synthetic cases. These are software evaluation results, not observed race outcomes or animal-health evidence.
 
 ## Run with the existing Grafana installation
+
+The repository builds the local SQLite-backed dashboard. The separately hosted Cloud demonstration queries public-safe generated replay data and a route-free summary through Infinity; this source is not an export of the exact current Cloud dashboard.
 
 From the repository, with the existing supported Grafana/plugins. Tested front-end versions: Grafana 12.1.1, HTML Graphics 2.2.3, Business Text 6.2.0 and Business Charts 7.2.2. SQLite plugin 4.0.6 is the existing data source; use the pinned versions with Grafana 12.1.1 (newer Business Text/Charts releases may require Grafana 12.3+). If missing, install the two community panels through the Grafana plugin catalog or use the existing installer’s explicit `--install-plugins` flag with your server-admin approval. Do not upgrade the original environment automatically.
 

@@ -14,10 +14,10 @@ The finish line belongs to both of us. Miles is more than a metric.
 
 ## What the dashboard does
 
-- Replays an Apple Watch workout on a map, with playback and an interactive timeline.
+- Replays a selected workout on a map, with playback and an interactive timeline. The public example is fictional; a recorded outing can be opened locally.
 - Explores pace, distance, elevation, runner heart rate and kilometer splits.
 - Distinguishes watch pauses and GPS gaps from actual movement, without inventing missing measurements.
-- Introduces pack burro racing and keeps care decisions with people. Miles's example pace, heart rate and hydration index are fictional, not sensor readings.
+- Introduces pack burro racing and keeps care decisions with people. Miles’s actual pace, heart rate and hydration were not measured; the example signals are fictional.
 
 ## See it in action
 
@@ -35,7 +35,7 @@ The finish line belongs to both of us. Miles is more than a metric.
 - **Storage:** SQLite keeps the selected workout local. The Grafana data source is read-only.
 - **Visualization:** Grafana native Stat, Time series, Bar chart, Table and Geomap panels, plus HTML Graphics, Business Text and Business Charts.
 - **Replay:** A shared elapsed-time cursor synchronizes the map and readouts. Null values remain unavailable rather than becoming zero.
-- **Privacy:** The separately hosted Grafana Cloud demo uses generated replay data and a route-free outing summary via Infinity; exact workout routes and individual health readings stay local. This repository documents the reproducible local implementation.
+- **Privacy:** The separately hosted Grafana Cloud demo uses generated replay data and a route-free outing summary via Infinity; exact workout routes and individual health readings stay local. The watch summary does not establish Miles’s presence or explain why a runner slowed. This repository documents the reproducible local SQLite implementation, not the exact hosted dashboard JSON.
 
 ## Explore the project
 

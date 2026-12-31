@@ -5,14 +5,16 @@
 I enjoy Colorado endurance events, and pack burro racing gives the finish line a
 different meaning: Siva is the runner, Miles is the burro, and they finish as a
 team. The original Apple Watch workout became an interactive Grafana replay.
-The next question was more interesting than a finishing time: where did we
-slow down, what do the recorded signals explain, and what do I still need to
-learn by paying attention to my teammate?
+The next question was more interesting than a finishing time: where did the runner
+slow down, what does the watch record, and what do I still need to learn by
+paying attention to my teammate? The watch summary alone does not establish
+Miles’s presence or the reason for slowing.
 
 The field journal is deliberately a replay, not a live animal tracking system.
 It combines a real geographic basemap with an illustrated moving partnership.
 The public Colorado routes and measurements are fictional for privacy; the
-original local import remains a recorded runner workout. During an unknown GPS
+original local import remains a recorded runner workout; Miles’s actual pace,
+heart rate and hydration were not measured. During an unknown GPS
 interval the trail is visibly broken. Without fresh recorded heart-rate data the
 reading becomes unavailable. When the dataset is real, imaginary companion
 signals disappear entirely. A handler's direct observations and qualified
@@ -42,7 +44,10 @@ veterinary judgment remain essential.
 | Native Geomap, Stats, Time series, Bar chart and Table | What do the recorded workout and its individual splits actually contain? |
 
 The unusual panels are used for distinct jobs. They complement 10 native panels
-and all numbers are queried from SQLite rather than typed into screenshots.
+and the local numbers are queried from SQLite rather than typed into screenshots.
+The separately hosted Cloud dashboard uses Infinity for generated replay data and
+its route-free public summary. This repository is the reproducible local implementation,
+not a copy of the latest hosted JSON.
 The [source and image credits](../assets/award/README.md) identify the actual
 public-domain Colorado photographs and USGS maps.
 
@@ -58,7 +63,9 @@ not establish biological validity, field adoption or animal welfare outcomes.
 The independent [community support rehearsal](../community-rehearsal/README.md)
 explores a second question with the same principle: do not close a support
 record until the evidence is present. Its staged software evaluation of
-100 cases is not an actual race incident report.
+100 staged software cases produced 87 → 0 false closures; 150 held-out
+synthetic cases were also evaluated. The [evaluation artifact](../community-rehearsal/evidence/evaluation.json)
+is software evidence, not an actual race incident report or a claim about animal safety.
 
 ## Evidence and constraints
 
